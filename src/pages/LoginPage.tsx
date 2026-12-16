@@ -14,6 +14,8 @@ import { reloadAppJS } from "../actions/commonAction";
 
 /** Dev-only email login: shown only in `npm run dev` with VITE_DEV_LOGIN=true (the API also refuses it elsewhere). */
 const DEV_LOGIN_ENABLED = import.meta.env.DEV && import.meta.env.VITE_DEV_LOGIN === 'true';
+/** Google sign-in crashes without a client ID, so hide it where none is set (e.g. local dev). */
+const GOOGLE_LOGIN_ENABLED = Boolean(import.meta.env.VITE_GOOGLE_CLIENT_ID);
 
 
 // add React.FC type
@@ -66,7 +68,7 @@ const Login: React.FC = () => {
                     <h2>Welcome to Life LMS</h2>
                     <p>{formatDate(today, 'd lm Y')}</p>
                 </div>
-                <GoogleLoginButton setLoaderFunction={setLoaderFunction} />
+                {GOOGLE_LOGIN_ENABLED && <GoogleLoginButton setLoaderFunction={setLoaderFunction} />}
                 <ZohoLoginButton setLoaderFunction={setLoaderFunction} />
                 {DEV_LOGIN_ENABLED && (
                     <form
