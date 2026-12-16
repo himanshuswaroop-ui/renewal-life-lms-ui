@@ -1,0 +1,112 @@
+.lead-details-section {
+        /* keeps layout aligned */
+        /* margin: 0 auto 16px; */
+        /* center horizontally */
+        /* default side padding */
+         padding-left: 12px;
+}
+
+
+.lead-card {
+    padding: 16px;
+    border-radius: 8px!important;
+    border: 1px solid rgba(51, 56, 70, 0.20)!important;
+    background:#FFF!important;
+    box-shadow: 0 6px 10px 0 rgba(0, 0, 0, 0.05)!important;
+}
+
+.section-title {
+    color: #333846;
+    font-size: 15px!important;
+    font-weight: 500!important;
+    line-height: 150%!important;
+    font-family: "Poppins"!important;
+}
+
+.section-divider {
+    margin-bottom: 12px;
+}
+
+.lead-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.lead-header-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.lead-name {
+    color: #333846;
+    font-family: "Poppins"!important;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 150%;
+}
+
+.lead-sub {
+    color: #6F727C;
+    font-family: "Poppins"!important;
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 21px;
+}
+
+.lead-actions button {
+    margin-left: 4px;
+}
+
+.group-title {
+    color: #A8AAB0;
+    font-size: 12px!important;
+    font-weight: 400!important;
+    line-height: 18px!important;
+    font-family: "Poppins"!important;
+}
+
+.v-divider {
+    margin: 0 8px;
+}
+
+.kv {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 0;
+}
+
+.k {
+    color: #333846!important;
+    font-size: 13px!important;
+    font-style: normal!important;
+    font-weight: 400!important;
+    line-height: 21px!important; 
+    font-family: "Poppins"!important;
+}
+
+.v {
+    color: #333846!important;
+    font-size: 13px!important;
+    font-style: normal!important;
+    font-weight: 400!important;
+    line-height: 21px!important; 
+    font-family: "Poppins"!important;
+}
+
+.partner-badge {
+    background-color: #E3F2FD;
+    color: #1976D2;
+    padding: 6px 12px;
+    border-radius: 16px;
+    font-family: "Poppins"!important;
+    font-size: 13px!important;
+    font-weight: 400!important;
+    line-height: 150%!important;
+    white-space: nowrap;
+}

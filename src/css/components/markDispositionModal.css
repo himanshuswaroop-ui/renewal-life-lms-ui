@@ -1,0 +1,282 @@
+/* Mark Disposition modal – chip-based UI (B2C; reusable for B2B). Positioned right-aligned per Figma. */
+
+.mark-disposition-dialog-root .MuiDialog-container {
+    align-items: stretch;
+    justify-content: flex-end;
+    padding: 0;
+}
+
+.mark-disposition-dialog-root .MuiDialog-paper {
+    margin: 0;
+    max-height: 100%;
+    height: auto;
+}
+
+.mark-disposition-dialog {
+    border-radius: 12px;
+    width: 595px;
+    max-width: 95vw;
+    height: 704px;
+    max-height: 100vh;
+    border: 1px solid rgba(51, 56, 70, 0.1);
+}
+
+/* Figma: Mark Disposition header – same background as modal body */
+.mark-disposition-dialog-title {
+    font-size: 18px;
+    font-weight: 600;
+    background-color: #ffffff;
+    color: #333846;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #3338461A;
+}
+
+.mark-disposition-dialog-title-close {
+    color: #333846;
+}
+
+.mark-disposition-dialog-content {
+    padding: 16px;
+    padding-bottom: 8px;
+}
+
+.mark-disposition-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.mark-disposition-section:last-of-type {
+    margin-bottom: 0;
+}
+
+.mark-disposition-section-title {
+    font-weight: 600 !important;
+    margin-bottom: 4px;
+}
+
+/* Figma: gap 12px between disposition/sub-disposition buttons */
+.mark-disposition-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* Figma: dynamic width by text, height 36px, border-radius 8px, border 1px #3338461A, padding 12px, text #333846 */
+.mark-disposition-chips .mark-disposition-chip {
+    height: 36px;
+    border: 1px solid #3338461A;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #333846;
+    text-transform: none;
+    padding: 12px 16px;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "poppins";
+        font-weight: 400 !important;
+}
+
+.mark-disposition-chips .mark-disposition-chip:hover {
+    background-color: #f5f5f5;
+}
+
+/* Selected (Figma): background #E5F2FF – override MUI outlined button */
+.mark-disposition-chips .mark-disposition-chip.mark-disposition-chip--selected,
+.mark-disposition-chips .mark-disposition-chip.mark-disposition-chip--selected:hover {
+    border-color: #007fff;
+    background-color: #E5F2FF !important;
+    color: #007fff !important;
+}
+
+.mark-disposition-comment-field .MuiInputBase-root {
+    border-radius: 8px;
+}
+
+.mark-disposition-comment-field .MuiOutlinedInput-notchedOutline {
+    border-color: rgba(51, 56, 70, 0.1);
+}
+
+.mark-disposition-comment-count {
+    color: #888;
+    margin-top: 4px;
+    display: block;
+}
+
+.mark-disposition-actions {
+    justify-content: flex-end;
+    padding: 16px;
+    padding-top: 16px;
+}
+
+.mark-disposition-submit-btn {
+    color: #fff;
+    text-transform: none;
+    border-radius: 8px;
+    min-width: 100px;
+}
+
+.mark-disposition-submit-btn:not(:disabled) {
+    background-color: #42a5f5;
+}
+
+.mark-disposition-submit-btn:not(:disabled):hover {
+    background-color: #2196f3;
+}
+
+.mark-disposition-submit-btn:disabled {
+    background-color: #ccc;
+}
+
+.mark-disposition-snackbar-alert {
+    width: 100%;
+}
+
+/* Availability section: title and arrows on one row (arrows right-aligned), dates below */
+.mark-disposition-availability-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.mark-disposition-availability-arrows {
+    display: flex;
+    align-items: center;
+    gap: 0;
+}
+
+.mark-disposition-availability-arrow {
+    color: #333846;
+    padding: 4px;
+}
+
+.mark-disposition-availability-dates {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* Date chips: dynamic width by text, same Figma colors and 8px radius, 12px gap */
+.mark-disposition-availability-dates .mark-disposition-date-chip {
+    border: 1px solid #3338461A;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #333846;
+    text-transform: none;
+    padding: 12px 16px;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mark-disposition-availability-dates .mark-disposition-date-chip:hover {
+    background-color: #f5f5f5;
+}
+
+/* Selected date: background #E5F2FF */
+.mark-disposition-availability-dates .mark-disposition-date-chip.mark-disposition-date-chip--selected,
+.mark-disposition-availability-dates .mark-disposition-date-chip.mark-disposition-date-chip--selected:hover {
+    border-color: #007fff;
+    background-color: #E5F2FF !important;
+    color: #007fff !important;
+}
+
+/* Two-line date: day name on top, date number below */
+.mark-disposition-date-chip-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* gap: 0px; */
+}
+
+.mark-disposition-date-chip-day {
+    font-size: 0.75rem;
+    line-height: 1.2;
+    padding-top: 6px;
+}
+
+.mark-disposition-date-chip-num {
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.mark-disposition-availability-arrow:disabled {
+    opacity: 0.4;
+}
+
+/* Pick Hour: single row, horizontal scroll with visible thin scrollbar */
+.mark-disposition-time-slots {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin; /* Firefox */
+}
+
+/* Thin scrollbar for Chrome, Safari, Edge (horizontal bar height) */
+.mark-disposition-time-slots::-webkit-scrollbar {
+    height: 6px;
+}
+
+.mark-disposition-time-slots::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.mark-disposition-time-slots::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+.mark-disposition-time-slots .mark-disposition-chip {
+    flex-shrink: 0;
+    border-color: #3338461A;
+        background-color: #fff;
+        color: #6F727C;
+        font-family: "poppins";
+}
+
+/* Hour and slot chips: selected state (same as disposition chips) */
+.mark-disposition-time-slots .mark-disposition-chip.mark-disposition-chip--selected,
+.mark-disposition-time-slots .mark-disposition-chip.mark-disposition-chip--selected:hover {
+    border-color: #007fff;
+    background-color: #E5F2FF !important;
+    color: #007fff !important;
+        font-family: "poppins";
+}
+
+/* Available slots (5 min): wrap to new lines, no scroll */
+.mark-disposition-time-slots.mark-disposition-five-min-slots {
+    flex-wrap: wrap;
+    overflow: visible;
+}
+
+/* Booked slot: disabled, greyed out */
+.mark-disposition-slot-booked,
+.mark-disposition-slot-booked.Mui-disabled {
+    opacity: 0.6;
+    background-color: #f5f5f5 !important;
+    color: #999 !important;
+    cursor: not-allowed;
+}
+
+/* Error state when fetch-booked-slots fails: message + retry */
+.mark-disposition-slots-error {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.mark-disposition-retry-btn {
+    text-transform: none;
+}

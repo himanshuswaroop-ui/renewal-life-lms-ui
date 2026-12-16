@@ -1,0 +1,49 @@
+.dialerSection{
+    background-color: #333846;
+    padding: 10px 16px;
+    border-top-right-radius: 8px;
+    border-top-left-radius: 8px;
+    box-shadow: 0px 4px 8px 0px rgba(0, 0, 0, 0.4);
+    position: fixed;
+    bottom: 0;
+    left:  calc(var(--sidebar-width, 280px) + 20px);
+    z-index: 1;
+    width: 340px;
+    transition: 0.3s all ease;
+}
+.dialerSection .dialerHeader{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.dialerSection h4{
+    color: #fff;
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 0;
+}
+.dialerSection .dialerHeader a{
+    display: inherit;
+}
+.dialerSection svg{
+    color: #fff;
+}
+.dialerSection .dialerHeader a img{
+    width: 20px;
+}
+.dialerSection iframe{
+    margin-top: 10px;
+}
+.d-block{
+    display: block;
+}
+.d-none{
+    display: none;
+}
+.dialerSection iframe{
+    background: #fff !important;
+}
+.dialerSection iframe .before-login-content input.form-control:focus{
+    border: 1px solid #ced4da !important;
+}

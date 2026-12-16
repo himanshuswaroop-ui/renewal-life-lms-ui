@@ -1,0 +1,12 @@
+.layout-container {
+    display: flex;
+    min-height: 100vh;
+    background: #f9fafb;
+    /* light background for content */
+}
+
+.layout-content {
+    flex: 1;
+    overflow: hidden;
+        /* Let individual pages handle their own scrolling */
+}

@@ -1,0 +1,92 @@
+.policy-details-section {
+    /* keeps layout aligned */
+    /* margin: 0 auto 16px; */
+    /* center horizontally */
+    /* default side padding */
+    padding-left: 12px;
+}
+
+.policy-container {
+    padding: 16px;
+    border-radius: 8px!important;
+    border: 1px solid rgba(51, 56, 70, 0.20)!important;
+    background: #FFF!important;
+    box-shadow: 0 6px 10px 0 rgba(0, 0, 0, 0.05)!important;
+}
+
+.section-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.section-title {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.section-divider {
+    margin: 12px 0 16px;
+}
+
+.expand-btn {
+    transition: transform 160ms ease;
+}
+
+.expand-btn.open {
+    transform: rotate(180deg);
+}
+
+.policy-card {
+    padding: 16px;
+    margin-bottom: 16px;
+    border-radius: 8px!important;
+    border: 1px solid rgba(51, 56, 70, 0.20)!important;
+    background: #F5F5F6!important;
+}
+
+.policy-header {
+    margin-bottom: 8px;
+}
+
+.policy-title {
+    color: #A8AAB0;
+    font-size: 12px!important;
+    font-weight: 400!important;
+    line-height: 18px!important; 
+    font-family: "Poppins"!important;
+}
+
+.policy-field {
+    display: flex;
+    flex-direction: column!important;
+    font-size: 13px;
+    padding: 6px 0;
+    max-width: unset!important;
+    gap: 4px!important;
+    font-family: "Poppins"!important;
+}
+
+.field-label {
+    color: #6F727C;
+    font-size: 10px!important;
+    font-weight: 400!important;
+    line-height: 15px!important;
+    font-family: "Poppins"!important;
+}
+
+.field-value {
+    color: #333846;
+    font-size: 13px!important;
+    font-weight: 400!important;
+    line-height: 21px!important;
+    font-family: "Poppins"!important;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    .insurer-logo{
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+    }
+}

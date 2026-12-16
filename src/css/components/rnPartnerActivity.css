@@ -1,0 +1,640 @@
+/* rnPartnerActivity.css */
+
+.activity-dialog {
+    border-radius: 20px !important;
+}
+
+.activity-dialog.v2  {
+    border-radius: 0 !important;
+}
+
+.activity-dialog.v2 .activity-dialog-content{
+    padding: 0!important;
+    margin-top: unset!important;
+}
+
+.activity-dialog.v2 .activity-dialog-content .fixed-comment-input .comment-section{
+    margin-top: 0px!important;
+    padding: 0px!important;
+}
+
+.activity-dialog-title {
+    border: 1px solid var(--Stroke-Light, rgba(51, 56, 70, 0.10));
+    background: var(--Background-White, #FFF);
+    box-shadow: 0 6px 10px 0 rgba(0, 0, 0, 0.05);
+    padding: 30px 30px 0 30px !important;
+}
+
+.activity-dialog-content {
+    padding: 0 30px 30px 30px !important;
+}
+
+.activity-divider {
+    margin: 1rem 0;
+}
+
+.activity-entry {
+    display: flex;
+    position: relative;
+    margin-top: 10px;
+    gap: 8px;
+}
+
+.activity-avatar svg{
+    width: 20px;
+    height: 20px;
+}
+
+
+.activity-timeline-line {
+    position: absolute;
+    left: 10px;
+    top: 2.5rem;
+    bottom: 0;
+    width: 2px;
+    background-color: #d0d0d0;
+    z-index: 0;
+}
+
+.activity-avatar {
+    width: 24px;
+    height: 24px;
+    background-color: #F2F9FF;
+    color: #007FFF;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.activity-content {
+    flex: 1;
+    font-family: "Poppins";
+    /* margin-left: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem; */
+}
+
+.activity-details-box {
+    border: 1px solid #D9D9D9;
+    border-radius: 8px;
+    padding: 16px;
+    background-color: white;
+    font-family: "Poppins";
+}
+
+.activity-title {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    font-family: "Poppins";
+}
+
+.activity-details-row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    font-size: 13px;
+    margin-bottom: 12px;
+    gap: 8px;
+}
+
+.activity-voicebot-description {
+    padding: 4px 16px;
+    font-family: Poppins;
+    font-size: 12px;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 150%;
+    color: #6F727C;
+    margin-inline: -16px;
+    background: #F5F5F6;
+}
+
+.view-more-text{
+    padding: unset;
+    border: unset;
+    background: unset;
+    color: #007fff;
+    font-size: 10px;
+    cursor: pointer;
+    margin-left: 4px;
+}
+
+.view-more-text:hover{
+    text-decoration: underline;
+}
+
+.activity-divider-line {
+    border-top: 1px solid #e0e0e0;
+    margin: 12px 0;
+}
+
+.activity-recording-box {
+    margin-bottom: 1rem;
+}
+
+.activity-recording-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.activity-recording-left {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.activity-progress-bar {
+    background-color: #e0e0e0;
+    height: 6px;
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 0.5rem 0;
+}
+
+.activity-progress-filled {
+    background-color: #1976d2;
+    height: 100%;
+    width: 30%;
+}
+
+.activity-time-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+}
+
+.activity-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: #555;
+    margin-top: 12px;
+}
+
+.activity-comment-box {
+    border-radius: 0 8px 8px 8px;
+    background: #F2F9FF;
+    padding: 12px 16px 18px 16px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.activity-comment-agent {
+    color: #6F727C;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 18px;
+}
+
+.activity-comment-text {
+    color: #333846;
+    font-family: Poppins;
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 21px;
+    white-space: normal;  
+    word-wrap: break-word;    
+    overflow-wrap: break-word; 
+}
+
+.activity-comment-date {
+    font-size: 12px;
+    color: #777;
+    position: absolute;
+    bottom: 2px;
+    right: 16px;
+}
+
+.activity-add-comment-title {
+    margin: 1rem 0 0.5rem;
+}
+
+.activity-submit-button {
+    min-width: 100px;
+    height: 40px;
+    align-self: flex-end;
+}
+
+.activity-recording-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.activity-download-icon {
+    color: #1976d2;
+    cursor: pointer;
+}
+
+/* FIX for vertical timeline alignment */
+.activity-avatar {
+    margin-top: 0.5rem;
+    /* Reduce spacing to center */
+    left: 1.1rem;
+}
+
+.activity-timeline-line {
+    left: 10px;
+    /* exactly centered with avatar */
+    top: 2.5rem;
+    bottom: 0;
+    width: 2px;
+    background-color: #d0d0d0;
+    position: absolute;
+}
+
+.comment-section {
+    position: relative;
+    margin-top: 16px;
+}
+
+.comment-input-wrapper {
+    position: relative;
+}
+
+.char-count {
+    position: absolute;
+    bottom: 8px;
+    right: 12px;
+    font-size: 12px;
+    color: #888;
+}
+
+.submit-btn {
+    margin-top: 8px !important;
+    background-color: #F34653 !important;
+    color: #fff !important;
+    text-transform: none;
+}
+
+.figma-comment-entry {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: -5px;
+}
+
+.figma-comment-content {
+    background-color: #F2F9FF;
+    padding: 10px 14px;
+    border-radius: 12px;
+    flex: 1;
+    position: relative;
+    margin-left: 36px;
+    font-family: "Poppins";
+}
+
+.figma-comment-header {
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 6px;
+}
+
+.figma-comment-text {
+    font-size: 14px;
+    color: #333;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.figma-comment-time {
+    font-size: 12px;
+    color: #888;
+    float: right;
+    margin-top: 4px;
+    font-family: "Poppins";
+    /* position: absolute;
+    right: 16px;
+    bottom: 8px; */
+}
+
+.figma-agent-name {
+    color: #6F727C;
+    font-family: Poppins;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 18px;
+}
+
+.comm-tabs-wrapper {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+    margin-top: 12px;
+}
+
+.comm-tab {
+    background-color: #F4F5F7;
+    color: #333;
+    border-radius: 20px;
+    text-transform: none;
+    font-weight: 500;
+    padding: 6px 16px;
+    font-size: 14px;
+    min-width: auto;
+}
+
+.active-tab {
+    background-color: #1976d2;
+    color: white;
+}
+
+.comm-log-card {
+    background-color: #f9f9f9;
+    padding: 16px;
+    position: relative;
+    width: 100%;
+    font-family:"Poppins";
+    border-radius: 8px;
+}
+
+.comm-log-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.comm-log-title {
+    font-weight: 600;
+    font-size: 13px;
+    margin: 0;
+}
+
+.comm-log-date {
+    font-size: 12px;
+    color: #666;
+}
+
+.comm-log-status {
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: #333;
+}
+
+.comm-log-by {
+    color: #666;
+    margin-bottom: 4px;
+    font-size: 13px;
+}
+
+.comm-log-time {
+    color: #999;
+    font-size: 12px;
+}
+
+.comm-log-subtitle {
+    font-size: 14px;
+    margin: 2px 0;
+}
+
+.comm-log-user {
+    font-size: 12px;
+    color: #666;
+    margin: unset;
+
+}
+
+.comm-log-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.comm-divider {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 8px 0;
+}
+
+.communication-card {
+    background-color: #f9fafb;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.communication-card .sent-label {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.communication-card .sent-meta {
+    font-size: 13px;
+    color: #555;
+}
+
+.communication-subtabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.communication-subtabs button {
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: none;
+    background-color: #e0e0e0;
+    color: #333;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.communication-subtabs .active-subtab {
+    background-color: #524eb7;
+    color: white;
+}
+
+.communication-subtab-container {
+    border: 1px solid #d9d9d9;
+    border-radius: 10px;
+    padding: 8px 12px;
+    background-color: #ffffff;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    width: fit-content;
+    margin: 0 auto 20px auto;
+    /* centers the tab group */
+}
+
+.comm-subtab-btn {
+    border-radius: 20px;
+    border: none;
+    background-color: #f4f4f5;
+    color: #000;
+    padding: 6px 14px;
+    font-weight: 500;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.comm-subtab-btn.active-subtab {
+    background-color: #5c6ac4;
+    /* Primary button color */
+    color: #fff;
+}
+
+.comm-logs-scroll {
+    max-height: 300px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.comm-logs-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+
+.comm-logs-scroll::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 3px;
+}
+
+.bitly-log-card,
+.sheet-log-card {
+    background: #f9f9f9;
+    padding: 12px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+}
+
+.bitly-log-title,
+.sheet-log-title {
+    font-weight: 600;
+}
+
+.bitly-log-subtitle,
+.sheet-log-subtitle {
+    font-size: 12px;
+    color: #444;
+}
+
+.bitly-log-user,
+.sheet-log-user {
+    font-size: 11px;
+    color: #777;
+}
+
+.bitly-log-date,
+.sheet-log-date {
+    float: right;
+    color: #999;
+}
+
+.comm-subtab-container {
+    display: flex;
+    border-bottom: 1px solid rgba(51, 56, 70, 0.10);
+    background: #F2F9FF;
+    padding: 16px 0 16px 30px;
+    margin-inline: -30px;
+    margin-bottom: 16px;
+    gap: 6px;
+}
+
+.comm-tab-btn {
+    padding: 10px 16px;
+    height: 44px;
+    font-family: Poppins;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 150%;
+    color: #007FFF;
+    border-radius: 28px;
+    background: #E5F2FF;
+    border: unset;
+    cursor: pointer;
+}
+
+.comm-tab-btn.active-subtab {
+    background: #007FFF;
+    color: #fff;
+}
+
+.comm-logs-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+
+
+@media (max-width: 600px) {
+    .activity-details-row {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .activity-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .activity-comment-date {
+        position: static;
+        margin-top: 0.5rem;
+        align-self: flex-end;
+    }
+
+    .activity-comment-box {
+        padding-bottom: 2rem;
+    }
+
+    .activity-comment-meta {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .activity-entry {
+        flex-direction: column;
+        padding-left: 1rem;
+    }
+
+    .activity-avatar {
+        position: static;
+        margin: 0 auto 1rem;
+    }
+
+    .activity-timeline-line {
+        display: none;
+    }
+
+    .activity-content {
+        margin-left: 0;
+        padding-left: 0;
+    }
+}
+
+.vertical-separator{
+    width: 2px;
+    position: absolute;
+    top: 30px;
+    bottom: 0;
+    background-color:  rgba(51, 56, 70, 0.20);
+    left: 11px;
+}
+
+
+/* Partner page lead Activity Log drawer: lists use the drawer's full height
+   (the drawer content itself scrolls) instead of the shared 300px box */
+.lead-activity-full .comm-logs-scroll {
+    max-height: none;
+    overflow-y: visible;
+}

@@ -1,0 +1,254 @@
+.partner-details-root {
+    background-color: #F5F7FA;
+    min-height: 100vh;
+    overflow-x: auto;
+    margin-left: var(--sidebar-width, 280px);
+    background-color: #fff;
+    transition: 0.5s all ease;
+}
+
+.partner-details-root .table-container{
+    margin-inline: 24px;
+}
+
+.partner-details-root .expiry-toolbar  .filter-group .date-dropdown-container{
+    display: none;
+}
+
+.partner-header-section {
+    padding: 16px 24px;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    overflow-x: auto;
+    background: #FFF;
+    border-radius: unset !important;
+    box-shadow: 0 2px 12px 0 rgba(36, 40, 44, 0.08) !important;
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: var(--sidebar-width, 280px);;
+    z-index: 99;
+    transition: 0.5s all ease!important;
+}
+
+.partner-header-info {
+    min-width: 200px;
+}
+
+.partner-details {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.partner-header-chips {
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.partner-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.view-activity-btn {
+    padding: 15.5px 16px !important;
+    border-radius: 8px !important;
+    border: 2px solid var(--Stroke-Dark, rgba(51, 56, 70, 0.20)) !important;
+    background: var(--Background-White, #FFF) !important;
+    color: var(--Foundation-Primary, #F34653) !important;
+    text-align: center !important;
+    font-family: Poppins !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 13px !important;
+    text-transform: capitalize !important;
+}
+
+.clear-btn {
+    border-radius: 8px !important;
+    border: 1px solid var(--Stroke-Dark, rgba(51, 56, 70, 0.20)) !important;
+    background: var(--Background-White, #FFF) !important;
+    color: var(--Foundation-Primary, #F34653) !important;
+}
+
+.mark-disposition-btn {
+    padding: 15.5px 16px !important;
+    border-radius: 8px !important;
+    background: var(--Background-White, #F34653) !important;
+    color: var(--Foundation-Primary, #fff) !important;
+    text-align: center !important;
+    font-family: Poppins !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 13px !important;
+    text-transform: capitalize !important;
+}
+
+.performance-section {
+    padding: 16px;
+    margin: 112px 24px 16px 24px;
+    border-radius: 8px;
+    border: 1px solid var(--Stroke-Light, rgba(51, 56, 70, 0.10));
+    background: var(--Background-White, #FFF);
+    box-shadow: 0 2px 12px 0 rgba(36, 40, 44, 0.08) !important;
+    padding: 16px 0 !important;
+}
+
+.performance-divider {
+    margin-block: 16px !important;
+}
+
+.vertical-divider {
+    margin-top: 16px !important;
+    margin-inline: 16px !important;
+}
+
+.performance-key-value {
+    padding-left: 8px;
+}
+
+.search-row {
+    margin-bottom: 16px;
+    margin-inline: 24px;
+}
+
+.table-head {
+    background-color: #F4F6F8;
+}
+
+.performance-key-value-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 32px;
+    margin-top: 8px;
+}
+
+.performance-key-value-grid>box,
+.performance-key-value-grid>div {
+    display: flex;
+    justify-content: space-between;
+}
+
+.performance-key-value-grid span {
+    font-weight: 500;
+}
+
+/* Filters toolbar styling */
+.expiry-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 16px 24px;
+    padding: 0;
+}
+
+.expiry-toolbar .MuiToggleButtonGroup-root {
+    border-radius: 6px;
+    overflow: hidden;
+    background-color: #fff;
+    border: 1px solid #cfd3d8;
+}
+
+.expiry-toolbar .MuiToggleButton-root {
+    font-weight: 500;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border: none !important;
+    font-size: 0.75rem;
+    color: #333;
+}
+
+.dateRangeInput {
+    margin-left: 0px;
+    margin-right: 8px;
+    flex-shrink: 0;
+}
+
+.dateInput {
+    padding: 6px 12px;
+    border: 1px solid #cfd3d8;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    width: 180px;
+    background-color: #fff;
+    cursor: pointer;
+}
+
+.expiry-toolbar-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.expiry-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.expiry-dropdown {
+    min-width: 130px;
+}
+
+.search-row {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 8px;
+}
+
+/* Quick-select remains visible; no page-specific override here */
+/* Hide quick-select dropdown/button only on PartnerDetails */
+.partner-details-filters .date-dropdown-container {
+    display: none;
+}
+
+.search-field {
+    width: 50%;
+}
+
+.expiry-toolbar .dateRangeInput .rdrCalendarMain .rdrCalendarWrapper.rdrDateRangeWrapper {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.view-more-btn {
+    padding: 11px 24px !important;
+    border-radius: 8px !important;
+    border: 1px solid #e0e0e0 !important;
+    background: #FFFFFF !important;
+    color: #E31E24 !important;
+    text-align: center !important;
+    font-family: Poppins !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 13px !important;
+    text-transform: capitalize !important;
+    box-shadow: 0px 2px 12px rgba(36, 40, 44, 0.08) !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 16px !important;
+    transition: all 0.2s ease !important;
+}
+
+.view-more-btn:hover {
+    background: #FFFFFF !important;
+    border: 1px solid #E31E24 !important;
+    box-shadow: 0px 4px 16px rgba(36, 40, 44, 0.12) !important;
+}
+
+.view-more-btn .MuiButton-endIcon {
+    margin-left: 0 !important;
+}

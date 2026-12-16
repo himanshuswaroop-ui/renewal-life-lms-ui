@@ -1,0 +1,344 @@
+/*
+ * Partner -> customer calling CTAs (follow-ups pill, customer-call filter, call chip / button / popover,
+ * bot flag, partner breadcrumb and partner pill). Values mirror the approved design artifact.
+ * All classes are prefixed "pcc-" so they can't clash with existing styles.
+ */
+:root {
+    --pcc-blue: #007FFF;
+    --pcc-blue-soft: #E4F1FF;
+    --pcc-line: #E1E6EF;
+    --pcc-fg: #16213A;
+    --pcc-muted: #667085;
+    --pcc-amber: #9A6200;
+    --pcc-amber-soft: #FFF1D6;
+    --pcc-green: #0E8A45;
+    --pcc-green-soft: #E2F5EA;
+    --pcc-red: #D92D3A;
+    --pcc-red-soft: #FDE6E8;
+    --pcc-grey-soft: #EBEEF4;
+    --pcc-surface: #FFFFFF;
+    --pcc-surface-2: #F7F9FC;
+    --pcc-tip-bg: #16213A;
+    --pcc-tip-fg: #FFFFFF;
+}
+
+.pcc-ic {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex: none;
+}
+
+/* ---------- Tooltips ---------- */
+.pcc-tip[data-tip] {
+    position: relative;
+}
+.pcc-tip[data-tip]::after {
+    content: attr(data-tip);
+    position: absolute;
+    right: calc(100% + 10px);
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--pcc-tip-bg);
+    color: var(--pcc-tip-fg);
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-family: Poppins, sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.35;
+    width: max-content;
+    max-width: 240px;
+    white-space: normal;
+    text-align: left;
+    text-decoration: none;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.12s;
+    z-index: 40;
+}
+.pcc-tip[data-tip]:hover::after,
+.pcc-tip[data-tip]:focus-visible::after {
+    opacity: 1;
+}
+.pcc-tip[data-tip][data-pos="right"]::after {
+    right: auto;
+    left: calc(100% + 8px);
+}
+.pcc-tip[data-tip][data-pos="below"]::after {
+    right: auto;
+    left: 0;
+    top: calc(100% + 8px);
+    transform: none;
+}
+
+/* ---------- #1 "My customer follow-ups today (N)" pill ---------- */
+.pcc-hchip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--pcc-line);
+    background: var(--pcc-surface);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-family: Poppins, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    cursor: pointer;
+}
+.pcc-hchip b {
+    font-weight: 600;
+}
+.pcc-hchip.pcc-fu {
+    border-color: var(--pcc-blue);
+    color: var(--pcc-blue);
+    background: var(--pcc-blue-soft);
+}
+.pcc-hchip .pcc-ic {
+    width: 16px;
+    height: 16px;
+}
+
+/* ---------- #2 Customer-call segmented filter ---------- */
+.pcc-seg {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    border: 1px solid var(--pcc-line);
+    border-radius: 10px;
+    padding: 3px;
+    background: var(--pcc-surface-2);
+    flex-wrap: wrap;
+    font-family: Poppins, sans-serif;
+}
+.pcc-seg-l {
+    font-size: 12px;
+    color: var(--pcc-muted);
+    padding: 0 8px;
+}
+.pcc-seg button {
+    border: 0;
+    background: transparent;
+    border-radius: 7px;
+    padding: 6px 10px;
+    font-family: Poppins, sans-serif;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--pcc-muted);
+    cursor: pointer;
+}
+.pcc-seg button[aria-pressed="true"] {
+    background: var(--pcc-blue);
+    color: #fff;
+}
+.pcc-seg button:disabled {
+    cursor: default;
+}
+
+/* ---------- #3 / #4 call chip + call button ---------- */
+.pcc-cc-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 6px 0 4px;
+    width: max-content;
+    max-width: 100%;
+    border-radius: 6px;
+    font-family: Poppins, sans-serif;
+}
+.pcc-cc-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: Poppins, sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.5;
+    padding: 2px 9px 2px 7px;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+    background: var(--pcc-surface);
+    cursor: pointer;
+}
+.pcc-cc-chip:hover .pcc-lbl,
+.pcc-cc-chip:focus-visible .pcc-lbl {
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+}
+.pcc-cc-chip.amber { color: var(--pcc-amber); background: var(--pcc-amber-soft); }
+.pcc-cc-chip.grey { color: var(--pcc-muted); background: var(--pcc-grey-soft); }
+.pcc-cc-chip.green { color: var(--pcc-green); background: var(--pcc-green-soft); }
+.pcc-cc-chip.blue { color: var(--pcc-blue); background: var(--pcc-blue-soft); }
+.pcc-cc-chip.red { color: var(--pcc-red); background: var(--pcc-red-soft); }
+
+.pcc-cc-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid var(--pcc-blue);
+    background: var(--pcc-surface);
+    color: var(--pcc-blue);
+    display: grid;
+    place-items: center;
+    position: relative;
+    padding: 0;
+    flex: none;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+.pcc-cc-btn .pcc-ic {
+    width: 14px;
+    height: 14px;
+}
+.pcc-cc-btn:hover {
+    background: var(--pcc-blue-soft);
+}
+.pcc-cc-btn .pcc-tick {
+    position: absolute;
+    right: -5px;
+    bottom: -5px;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #16A34A;
+    color: #fff;
+    border: 2px solid var(--pcc-surface);
+    box-sizing: content-box;
+    display: grid;
+    place-items: center;
+}
+.pcc-cc-btn .pcc-tick .pcc-ic {
+    width: 8px;
+    height: 8px;
+    stroke-width: 3.5;
+}
+.pcc-cc-btn.locked,
+.pcc-cc-btn.blocked {
+    border-color: var(--pcc-line);
+    color: var(--pcc-muted);
+    cursor: not-allowed;
+    background: var(--pcc-grey-soft);
+}
+.pcc-cc-btn.blocked {
+    border-style: dashed;
+    opacity: 0.7;
+}
+.pcc-cc-btn.locked:hover,
+.pcc-cc-btn.blocked:hover {
+    background: var(--pcc-grey-soft);
+}
+
+/* ---------- #5 bot flag ---------- */
+.pcc-flag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 2px;
+    margin-bottom: 4px;
+    margin-right: 6px;
+    font-family: Poppins, sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    background: var(--pcc-amber-soft);
+    color: var(--pcc-amber);
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+.pcc-flag .pcc-ic {
+    width: 13px;
+    height: 13px;
+}
+
+/* ---------- Call details popover (opened on click) ---------- */
+.pcc-ccpop {
+    width: min(300px, calc(100vw - 32px));
+    background: var(--pcc-surface);
+    color: var(--pcc-fg);
+    border: 1px solid var(--pcc-line);
+    border-radius: 12px !important;
+    box-shadow: 0 12px 32px rgba(10, 20, 40, 0.24) !important;
+    padding: 14px 16px;
+    font-family: Poppins, sans-serif;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+.pcc-pp-h {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+.pcc-pp-h .pcc-ic {
+    color: var(--pcc-blue);
+}
+.pcc-pp-r {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 4px 0;
+}
+.pcc-pp-r span:first-child {
+    color: var(--pcc-muted);
+}
+.pcc-pp-r span:last-child {
+    text-align: right;
+    font-weight: 500;
+    min-width: 0;
+}
+.pcc-pp-note {
+    padding: 6px 0 8px;
+    color: var(--pcc-muted);
+}
+
+/* ---------- #6 / #10 breadcrumb ---------- */
+.pcc-crumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-family: Poppins, sans-serif;
+    font-size: 14px;
+    color: var(--pcc-fg);
+}
+.pcc-crumb .pcc-ic {
+    width: 14px;
+    height: 14px;
+    color: var(--pcc-muted);
+}
+.pcc-crumb button {
+    border: 0;
+    background: transparent;
+    color: var(--pcc-blue);
+    text-decoration: underline;
+    padding: 0;
+    font-family: Poppins, sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* ---------- #9 partner pill ---------- */
+.pcc-pchip {
+    border: 0;
+    background: var(--pcc-blue-soft);
+    color: var(--pcc-blue);
+    border-radius: 999px;
+    padding: 8px 18px;
+    font-family: Poppins, sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    text-decoration: none;
+}
+.pcc-pchip:hover {
+    text-decoration: underline;
+}

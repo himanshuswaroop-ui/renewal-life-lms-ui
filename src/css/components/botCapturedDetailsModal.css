@@ -1,0 +1,93 @@
+/* Bot Captured Details modal – Figma: 404px width, hug content, 8px radius, 1px border, shadow */
+
+.bot-captured-details-dialog-root .MuiDialog-container {
+    align-items: center;
+    justify-content: center;
+}
+
+.bot-captured-details-dialog {
+    width: 404px;
+    max-width: 95vw;
+    border-radius: 8px;
+    border: 1px solid rgba(51, 56, 70, 0.2);
+    background: #ffffff;
+    box-shadow: 0 0 48px 0 rgba(0, 0, 0, 0.12);
+}
+
+.bot-captured-details-dialog-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 16px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #333846;
+}
+
+.bot-captured-details-dialog-close {
+    color: #333846;
+    padding: 4px;
+}
+
+.bot-captured-details-dialog-divider {
+    margin: 0 16px;
+    border-color: rgba(51, 56, 70, 0.2);
+}
+
+.bot-captured-details-dialog-content {
+    padding: 16px 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.bot-captured-details-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.bot-captured-details-kv-row .bot-captured-details-label {
+    flex: 0 0 165px;
+}
+
+.bot-captured-details-kv-row .bot-captured-details-value {
+    flex: 1 1 auto;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.bot-captured-details-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.bot-captured-details-summary-box {
+    border: 1px solid rgba(51, 56, 70, 0.2);
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: rgba(51, 56, 70, 0.04);
+    max-height: 160px;
+    overflow: auto;
+}
+
+.bot-captured-details-summary-text {
+    display: block;
+    font-weight: 400;
+    line-height: 1.45;
+    text-align: left;
+    white-space: pre-wrap;
+}
+
+.bot-captured-details-label {
+    color: #333846;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.bot-captured-details-value {
+    color: #333846;
+    font-size: 14px;
+    font-weight: 500;
+}
