@@ -74,9 +74,8 @@ const LifePolicyDetails: React.FC<Props> = ({ policy, loading }) => {
                             </div>
                             <Box sx={grid}>
                                 <Field name="Amount due" value={formatPremium(p.installment_premium, p.premium_frequency)} strong />
-                                <Field name="Due date" value={formatDay(p.premium_due_date)} strong />
-                                <Field name="Grace ends" value={formatDay(p.grace_end_date)} />
-                                <Field name="Paid till" value={formatDay(p.paid_till_date)} />
+                                <Field name="Due date (PTD)" value={formatDay(p.premium_due_date)} strong />
+                                <Field name="Due from" value={formatDay(p.due_from_date)} />
                                 <Field name="Payment frequency" value={label(FREQUENCY_LABEL, p.premium_frequency)} />
                                 <Field
                                     name="Auto-debit"

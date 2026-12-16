@@ -177,8 +177,10 @@ export interface LifePolicyDetails {
     premium_frequency: string;
     installment_premium: number | null;
     installment_no: number | null;
+    /** The PTD: the next premium is due on it. */
     premium_due_date: string;
-    grace_end_date: string;
+    /** First day the premium shows as Due (15 days before the PTD for monthly, 60 otherwise). */
+    due_from_date: string;
     paid_till_date: string;
     policy_issue_date: string;
     policy_status: string;

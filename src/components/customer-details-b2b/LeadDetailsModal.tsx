@@ -42,9 +42,9 @@ interface LeadDetailsProps {
         latest_click_at?: string;
         total_clicks?: number;
         premium_due_date?: string;
-        grace_end_date?: string;
-        bucket?: string; // Upcoming | Grace | Lapsed | Paid | Lost
-        status_text?: string; // e.g. "In grace, 6 days left"
+        due_from_date?: string;
+        bucket?: string; // Due | Overdue | Completed
+        status_text?: string; // e.g. "Overdue by 6 days"
         is_closed_lead?: number;
         dealer_name?: string;
         dealer_gcd_code?: string;
