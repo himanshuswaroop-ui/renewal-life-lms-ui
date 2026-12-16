@@ -1,5 +1,7 @@
 body{
     margin: 0;
+    /* App-wide default font: src/index.css (the Vite starter) is not loaded, so text without its own font fell back to Times New Roman. */
+    font-family: 'Poppins', system-ui, Avenir, Helvetica, Arial, sans-serif;
 }
 
 .sidebar {
