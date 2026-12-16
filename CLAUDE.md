@@ -40,6 +40,6 @@ Check: `npx tsc -b` must pass. For a real look without a person, run a headless 
 ## Known issues to pick up
 
 - Clicking a listing row does not open the lead; only the request ID link does.
-- The activity panel on the details page renders unstyled (plain serif text).
+- Adding a comment fails for the sample advisors: the panel sends the employee code as `created_by_id`, and the API accepts only a number. The sample codes (`LIFEADV01`) are not numbers; real employee codes are expected to be.
 - `GET /voicebot/bot-details` returns 400 and logs console errors on the details page (an API-side fix).
 - Message sending ("Premium Due Notice") still uses Health templates (an API-side fix).
