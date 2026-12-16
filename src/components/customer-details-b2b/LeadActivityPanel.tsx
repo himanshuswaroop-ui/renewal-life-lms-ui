@@ -13,6 +13,9 @@ import CloseIcon from "@mui/icons-material/Close";
 import PermIdentityOutlinedIcon from "@mui/icons-material/PermIdentityOutlined";
 import SentimentSatisfiedOutlinedIcon from "@mui/icons-material/SentimentSatisfiedOutlined";
 import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
+// The activity cards, call details and timeline are styled in rnPartnerActivity.css. Health loaded it
+// through the partner pages; Life does not route those, so load it here.
+import "../../css/components/rnPartnerActivity.css";
 import "../../css/components/rnLeadActivity.css";
 import { useCustomerDetailsB2B } from "../../hooks/useCustomerDetailsB2B";
 import OpenInFullIcon from "@mui/icons-material/OpenInFull";

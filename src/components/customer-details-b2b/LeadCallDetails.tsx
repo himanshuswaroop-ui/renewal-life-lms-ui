@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import DownloadIcon from '@mui/icons-material/Download';
 import PhoneCallbackIcon from '@mui/icons-material/PhoneCallback';
+import '../../css/components/rnPartnerActivity.css';
 
 interface LeadCallDetailsProps {
     activity: {
