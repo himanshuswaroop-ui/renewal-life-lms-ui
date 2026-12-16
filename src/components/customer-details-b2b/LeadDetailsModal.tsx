@@ -21,13 +21,12 @@ import { useCustomerDetailsB2C } from "../../hooks/useCustomerDetailsB2C";
 import { 
     BUSINESS_MAPPING,
     LEAD_STATUS, 
-    RENEWAL_LEAD_STATUS_TYPE, 
     USER_ROLE_NAME_MAPPING 
 } from "../../constants/appConfig";
-import { differenceInDays, format, startOfDay } from "date-fns";
 import DescriptionIcon from '@mui/icons-material/Description';
 import BotCapturedDetailsModal from './BotCapturedDetailsModal';
 import { PartnerPill } from '../customer-call/CustomerCallControls';
+import { BUCKET_COLORS, BUCKET_LABEL, formatDay, label } from '../../utils/lifeFormat';
 
 interface LeadDetailsProps {
     header?: {
@@ -42,7 +41,10 @@ interface LeadDetailsProps {
         lead_step_url?: string;
         latest_click_at?: string;
         total_clicks?: number;
-        pyp_end_date?: string;
+        premium_due_date?: string;
+        grace_end_date?: string;
+        bucket?: string; // Upcoming | Grace | Lapsed | Paid | Lost
+        status_text?: string; // e.g. "In grace, 6 days left"
         is_closed_lead?: number;
         dealer_name?: string;
         dealer_gcd_code?: string;
@@ -261,37 +263,24 @@ const LeadDetails: React.FC<LeadDetailsProps> = ({
                         <div className="lead-sub">
                             Policy No': {nv(header?.policyNumber)} 
                         </div>
-                        <div className="lead-sub">Policy Status: {
-                                (() => {
-                                    const status = header?.policyStatus?.toLowerCase();
-                                    const endDate = leadStatus?.pyp_end_date
-                                        ? startOfDay(new Date(leadStatus?.pyp_end_date))
-                                        : null;
-                                    const today = startOfDay(new Date());
-
-                                    if (status === RENEWAL_LEAD_STATUS_TYPE.RENEWED) {
-                                        return nv(header?.policyStatus);
-                                    }
-
-                                    if (status === RENEWAL_LEAD_STATUS_TYPE.MISSED && endDate) {
-                                        const daysAgo = differenceInDays(today, endDate);
-                                        if (daysAgo === 0) {
-                                            return `Expired today (${format(endDate, "do MMM yyyy")})`;
-                                        }
-                                        return `Expired ${daysAgo} days ago on ${format(endDate, "do MMM yyyy")}`;
-                                    }
-
-                                    if (status === RENEWAL_LEAD_STATUS_TYPE.UPCOMING && endDate) {
-                                        const daysLeft = differenceInDays(endDate, today);
-                                        if (daysLeft === 0) {
-                                            return `Expiring today (${format(endDate, "do MMM yyyy")})`;
-                                        }
-                                        return `Expiring in ${daysLeft} days on ${format(endDate, "do MMM yyyy")}`;
-                                    }
-
-                                    return nv(header?.policyStatus);
-                                })()
-                            }
+                        <div className="lead-sub" style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+                            Premium:
+                            {leadStatus?.bucket && (
+                                <span
+                                    style={{
+                                        padding: "1px 8px",
+                                        borderRadius: 10,
+                                        fontSize: 12,
+                                        fontWeight: 600,
+                                        background: BUCKET_COLORS[leadStatus.bucket]?.bg ?? "#eee",
+                                        color: BUCKET_COLORS[leadStatus.bucket]?.fg ?? "#333",
+                                    }}
+                                >
+                                    {label(BUCKET_LABEL, leadStatus.bucket)}
+                                </span>
+                            )}
+                            <span>{nv(leadStatus?.status_text)}</span>
+                            {leadStatus?.premium_due_date && <span>· due {formatDay(leadStatus.premium_due_date)}</span>}
                         </div>
                     </div>
                     <div className="lead-actions">

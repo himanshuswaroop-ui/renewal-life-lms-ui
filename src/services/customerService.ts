@@ -20,7 +20,7 @@ import { post, get } from "../utils/api";
 import { API_URLS } from "../constants/appConfig";
 
 class CustomerService {
-    private baseUrl = import.meta.env.VITE_RN_HEALTH_LMS_API_URL;
+    private baseUrl = import.meta.env.VITE_LIFE_LMS_API_URL;
 
     /**
      * Get customer listing with filters (MOCKED - until API is moved to staging)
@@ -28,7 +28,7 @@ class CustomerService {
     async getCustomerListing(requestData: CustomerListingRequest): Promise<CustomerListingResponse> {
         try {
         
-            const customerListingApiUrl = this.baseUrl + API_URLS.RN_HEALTH_LMS_API.CUSTOMER_LISTING_API;
+            const customerListingApiUrl = this.baseUrl + API_URLS.LIFE_LMS_API.CUSTOMER_LISTING_API;
             const response = await post<CustomerListingResponse>(customerListingApiUrl, requestData);
             if (response?.statusCode === 200 && response?.data?.data) {
                 return response;
@@ -46,7 +46,7 @@ class CustomerService {
      */
     async fetchCaseDetails(requestData: FetchCaseDetailsRequest): Promise<CaseDetailsResponse> {
         try {
-            const caseDetailsApiUrl = this.baseUrl + API_URLS.RN_HEALTH_LMS_API.CUSTOMER_LEAD_DETAILS_API;
+            const caseDetailsApiUrl = this.baseUrl + API_URLS.LIFE_LMS_API.CUSTOMER_LEAD_DETAILS_API;
 
             // Build query parameters
             const params = new URLSearchParams();
@@ -74,7 +74,7 @@ class CustomerService {
      */
     async fetchCallDetails(requestData: FetchCallDetailsRequest): Promise<CallDetailsResponse> {
         try {
-            const callDetailsApiUrl = this.baseUrl + API_URLS.RN_HEALTH_LMS_API.CUSTOMER_CALL_DETAILS_API;
+            const callDetailsApiUrl = this.baseUrl + API_URLS.LIFE_LMS_API.CUSTOMER_CALL_DETAILS_API;
 
             // Build query parameters
             const params = new URLSearchParams();
@@ -102,7 +102,7 @@ class CustomerService {
      */
     async fetchPolicyDetails(requestData: FetchPolicyDetailsRequest): Promise<PolicyDetailsResponse> {
         try {
-            const policyDetailsApiUrl = this.baseUrl + API_URLS.RN_HEALTH_LMS_API.POLICY_DETAILS_API + `?itms_ticket_id=${requestData.itms_ticket_id}`;
+            const policyDetailsApiUrl = this.baseUrl + API_URLS.LIFE_LMS_API.POLICY_DETAILS_API + `?itms_ticket_id=${requestData.itms_ticket_id}`;
             const response = await get<PolicyDetailsResponse>(policyDetailsApiUrl);
             if (response?.statusCode === 200 && response?.data) {
                 return response;
@@ -122,7 +122,7 @@ class CustomerService {
      */
     async agentManualDialAction(requestData: AgentManualDialActionRequest): Promise<AgentManualDialActionResponse> {
         try {
-            const clickToCallApiUrl = this.baseUrl + API_URLS.RN_HEALTH_LMS_API.CUSTOMER_CLICK_TO_CALL_API;
+            const clickToCallApiUrl = this.baseUrl + API_URLS.LIFE_LMS_API.CUSTOMER_CLICK_TO_CALL_API;
             const response = await post<AgentManualDialActionResponse>(clickToCallApiUrl, requestData);
 
             // Check if response contains error message
@@ -153,7 +153,7 @@ class CustomerService {
      */
     async fetchWhatsAppUrl(requestData: FetchWhatsAppUrlRequest): Promise<string> {
         try {
-            const url = this.baseUrl + API_URLS.RN_HEALTH_LMS_API.WHATSAPP_REDIRECT_API;
+            const url = this.baseUrl + API_URLS.LIFE_LMS_API.WHATSAPP_REDIRECT_API;
             const requestBody = { 
                 lead_id: requestData.lead_id, 
                 user_id: requestData.user_id, 
@@ -189,7 +189,7 @@ class CustomerService {
         business_type: string;
     }): Promise<any> {
         try {
-            const communicationApiUrl = this.baseUrl + API_URLS.RN_HEALTH_LMS_API.SEND_CUSTOMER_BITLY_AND_RN_API;
+            const communicationApiUrl = this.baseUrl + API_URLS.LIFE_LMS_API.SEND_CUSTOMER_BITLY_AND_RN_API;
             const response = await post<any>(communicationApiUrl, requestData);
             return response;
         } catch (error: any) {
@@ -209,7 +209,7 @@ class CustomerService {
      */
     async markCustomerDisposition(requestData: any): Promise<any> {
         try {
-            const markDispositionApiUrl = this.baseUrl + API_URLS.RN_HEALTH_LMS_API.MARK_CUSTOMER_DISPOSITION_API;
+            const markDispositionApiUrl = this.baseUrl + API_URLS.LIFE_LMS_API.MARK_CUSTOMER_DISPOSITION_API;
             const response = await post<any>(markDispositionApiUrl, requestData);
 
             if (response?.statusCode === 200 && response?.data) {
@@ -233,7 +233,7 @@ class CustomerService {
      */
     async checkIfLeadExists(leadId: number): Promise<any> {
         try{
-            const url = this.baseUrl + API_URLS.RN_HEALTH_LMS_API.CHECK_LEAD_EXISTS_API;
+            const url = this.baseUrl + API_URLS.LIFE_LMS_API.CHECK_LEAD_EXISTS_API;
 
             const requestData = {
                 lead_id: leadId
@@ -252,7 +252,7 @@ class CustomerService {
 
     async assignLeadToAdvisor(leadId: number, empCode: string): Promise<any> {
         try{
-            const url = this.baseUrl + API_URLS.RN_HEALTH_LMS_API.LEAD_ASSIGNMENT_API;
+            const url = this.baseUrl + API_URLS.LIFE_LMS_API.LEAD_ASSIGNMENT_API;
 
             const requestData = {
                 lead_id: leadId,
@@ -280,7 +280,7 @@ class CustomerService {
         user_id?: number;
     }): Promise<any> {
         try {
-            const url = this.baseUrl + API_URLS.RN_HEALTH_LMS_API.UPDATE_LEAD_LMW_API;
+            const url = this.baseUrl + API_URLS.LIFE_LMS_API.UPDATE_LEAD_LMW_API;
             const response = await post<any>(url, requestData);
             return response;
         } catch (error: any) {
@@ -302,7 +302,7 @@ class CustomerService {
         user_id?: number;
     }): Promise<any> {
         try {
-            const url = this.baseUrl + API_URLS.RN_HEALTH_LMS_API.ENABLE_RENEWAL_PORTING_API;
+            const url = this.baseUrl + API_URLS.LIFE_LMS_API.ENABLE_RENEWAL_PORTING_API;
             const response = await post<any>(url, requestData);
             return response;
         } catch (error: any) {

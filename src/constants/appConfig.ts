@@ -1,7 +1,8 @@
 export const API_URLS = {
-    RN_HEALTH_LMS_API: {
+    LIFE_LMS_API: {
         LOGIN_API: "/api/v1/user/login",
         ZOHO_LOGIN_API: "/api/v1/user/zoho-login",
+        DEV_LOGIN_API: "/api/v1/user/dev-login",
         REFRESH_TOKEN_API: "/api/v1/user/refresh",
         LOGOUT_API: "/api/v1/user/logout",
         PARTNER_LISTING_API: "/api/v1/partner/listing",
@@ -62,9 +63,9 @@ export const LIMIT_TYPES_MAPPING = {
 };
 
 export const EXPIRY_DATE_TYPES_MAPPING = [
-    { value: "Today", label: "Today" },
-    { value: "In 3 Days", label: "In 3 Days" },
-    { value: "In 7 Days", label: "In 7 Days" }
+    { value: "Today", label: "Due today" },
+    { value: "In 3 Days", label: "Due in 3 days" },
+    { value: "In 7 Days", label: "Due in 7 days" }
 ];
 
 export const RAG_FILTER_TYPES_MAPPING = [

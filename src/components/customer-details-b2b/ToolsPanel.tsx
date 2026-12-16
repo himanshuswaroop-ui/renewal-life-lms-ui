@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import {
     Button,
     Drawer,
@@ -8,18 +8,13 @@ import {
     DialogContent,
     DialogActions,
     TextField,
-    CircularProgress,
     Snackbar,
     Alert,
-    Switch,
-    FormControlLabel,
 } from "@mui/material";
 
 import CloseIcon from "@mui/icons-material/Close";
 import "../../css/components/rnToolsPanel.css";
 import downloadIcon from "../../images/rn_download.svg";
-import EMI from "../../images/EMI.svg";
-import PortingIcon from "../../images/porting.svg";
 import shareLinkIcon from "../../images/rn_share_link.svg";
 import markIcon from "../../images/rn_mark_disposition.svg";
 import sendIcon from "../../images/rn_send.svg";
@@ -28,8 +23,10 @@ import viewIcon from "../../images/rn_view.svg";
 import { 
     RENEWAL_SEND_TYPE 
 } from "../../constants/appConfig";
-import customerService from "../../services/customerService";
 // import { useCustomerDetailsB2B } from "../../hooks/useCustomerDetailsB2B"; // TODO: Implement when API is available
+
+/** Local test mode only (no dialer on a laptop): lets the agent record a call outcome without a call. */
+const CAN_MARK_OUTCOME_MANUALLY = import.meta.env.DEV && import.meta.env.VITE_DEV_LOGIN === "true";
 
 interface ToolsPanelProps {
     openDisposition?: () => void;
@@ -39,13 +36,9 @@ interface ToolsPanelProps {
     advisorUserId?: number;
     leadId?: string;
     bitlyUrl?: string;
-    pypDocUrl?: string;
     renewalDocUrl?: number;
     renewalDocUrlLink?: string;
     businessType?: 'B2B' | 'B2C';
-    isEmiOpted?: number;
-    portability?: number;
-    userId?: number;
     sendCustomerDirectCommunication?: (requestData: {
         itms_id: number;
         lead_id: number;
@@ -64,36 +57,16 @@ const ToolsPanel: React.FC<ToolsPanelProps> = ({
     advisorUserId, 
     leadId,
     bitlyUrl,
-    pypDocUrl,
     renewalDocUrl,
     renewalDocUrlLink,
     businessType = 'B2B',
-    isEmiOpted: initialIsEmiOpted,
-    portability: initialPortability,
-    userId,
     sendCustomerDirectCommunication
 }) => {
     const [openLinkPopup, setOpenLinkPopup] = useState(false);
     const [documentPopup, setDocumentPopup] = useState(false);
-    const [emiPopup, setEmiPopup] = useState(false);
-    const [isEmiOpted, setIsEmiOpted] = useState<boolean>(initialIsEmiOpted === 1);
-    const [isUpdatingEmi, setIsUpdatingEmi] = useState(false);
-    const [portabilityPopup, setPortabilityPopup] = useState(false);
-    const [isPortabilityOpted, setIsPortabilityOpted] = useState<boolean>(initialPortability === 1);
-    const [isUpdatingPortability, setIsUpdatingPortability] = useState(false);
-    const [loadingPdf, setLoadingPdf] = useState(false);
     const [snackbarOpen, setSnackbarOpen] = useState(false);
     const [snackbarSeverity, setSnackbarSeverity] = useState<'success' | 'error'>('success');
     const [snackbarMessage, setSnackbarMessage] = useState('');
-
-    // Update state when props change (when caseDetails is fetched)
-    useEffect(() => {
-        setIsEmiOpted(initialIsEmiOpted === 1);
-    }, [initialIsEmiOpted]);
-
-    useEffect(() => {
-        setIsPortabilityOpted(initialPortability === 1);
-    }, [initialPortability]);
 
     // New state for "Send" popup
     const [sendPopupOpen, setSendPopupOpen] = useState(false);
@@ -109,29 +82,6 @@ const ToolsPanel: React.FC<ToolsPanelProps> = ({
     // const leadStatus = localStorage.getItem('leadStatus');
     // const isLeadClosedCurrently = parseInt(isClosedLead || '0') === LEAD_STATUS.CLOSED || leadStatus?.toLowerCase() === RENEWAL_LEAD_STATUS_TYPE.RENEWED;
 
-    const handleViewPypDoc = async () => {
-        setPdfUrl(null);
-        setLoadingPdf(true);
-
-        try {
-            if (pypDocUrl) {
-                setPdfUrl(pypDocUrl);
-            } else {
-                setSnackbarSeverity('error');
-                setSnackbarMessage('PYP Doc URL not available');
-                setSnackbarOpen(true);
-                setLoadingPdf(false);
-                return;
-            }
-        } catch (err) {
-            console.error("Error loading PDF:", err);
-            setSnackbarSeverity('error');
-            setSnackbarMessage('Failed to load PYP Doc');
-            setSnackbarOpen(true);
-        } finally {
-            setLoadingPdf(false);
-        }
-    };
 
     const handleClose = () => {
         setPdfUrl(null);
@@ -145,75 +95,6 @@ const ToolsPanel: React.FC<ToolsPanelProps> = ({
         setSendTypeDisplay(displayType);
     };
 
-    const handleEmiToggle = async (event: React.ChangeEvent<HTMLInputElement>) => {
-        const newValue = event.target.checked;
-        setIsUpdatingEmi(true);
-        
-        try {
-            const requestBody = {
-                lead_id: parseInt(leadId || '0'),
-                is_emi_opted: newValue ? 1 : 0,
-                ...(userId && { user_id: userId })
-            };
-
-            const response = await customerService.updateLeadLmw(requestBody);
-            
-            if (response?.status === true || response?.data?.status === true) {
-                // On success, set toggle to Yes (true) if we sent 1, otherwise No (false)
-                setIsEmiOpted(newValue);
-                setSnackbarSeverity('success');
-                setSnackbarMessage(response?.message || response?.data?.message || 'EMI status updated successfully');
-                setSnackbarOpen(true);
-            } else {
-                throw new Error('Failed to update EMI status');
-            }
-        } catch (err: any) {
-            console.error("Error updating EMI status", err);
-            const errorMessage = err?.message || 'Failed to update EMI status';
-            setSnackbarSeverity('error');
-            setSnackbarMessage(errorMessage);
-            setSnackbarOpen(true);
-            // Revert the toggle on error
-            setIsEmiOpted(!newValue);
-        } finally {
-            setIsUpdatingEmi(false);
-        }
-    };
-
-    const handlePortabilityToggle = async (event: React.ChangeEvent<HTMLInputElement>) => {
-        const newValue = event.target.checked;
-        setIsUpdatingPortability(true);
-        
-        try {
-            const requestBody = {
-                lead_id: parseInt(leadId || '0'),
-                portability: newValue ? 1 : 0,
-                ...(userId && { user_id: userId })
-            };
-
-            const response = await customerService.enableRenewalPorting(requestBody);
-            
-            if (response?.status === true || response?.data?.status === true) {
-                // On success, set toggle to Yes (true) if we sent 1, otherwise No (false)
-                setIsPortabilityOpted(newValue);
-                setSnackbarSeverity('success');
-                setSnackbarMessage(response?.message || response?.data?.message || 'Renewal porting enabled successfully');
-                setSnackbarOpen(true);
-            } else {
-                throw new Error('Failed to update Portability status');
-            }
-        } catch (err: any) {
-            console.error("Error updating Portability status", err);
-            const errorMessage = err?.message || 'Failed to update Portability status';
-            setSnackbarSeverity('error');
-            setSnackbarMessage(errorMessage);
-            setSnackbarOpen(true);
-            // Revert the toggle on error
-            setIsPortabilityOpted(!newValue);
-        } finally {
-            setIsUpdatingPortability(false);
-        }
-    };
 
     const callRnBitlyApi = async () => {
         try{
@@ -255,19 +136,21 @@ const ToolsPanel: React.FC<ToolsPanelProps> = ({
             <h4 className="tools-title">TOOLS</h4>
             <div className="tools-icons">
                 {/* Mark Disposition */}
+                {/* Normally opened by the dialer when a call ends; clickable here only in local test mode. */}
                 <Button
                     component="a"
                     href="javascript:void(0)"
-                    disabled={true}
+                    disabled={!CAN_MARK_OUTCOME_MANUALLY}
                     onClick={() => openDisposition()}
+                    title={CAN_MARK_OUTCOME_MANUALLY ? "Record call outcome (local test mode)" : undefined}
                     sx={{
                         display: "flex",
                         flexDirection: "column",
                         alignItems: "center",
                         textTransform: "none",
                         gap: "6px",
-                        opacity: 0.5,
-                        cursor: "not-allowed"
+                        opacity: CAN_MARK_OUTCOME_MANUALLY ? 1 : 0.5,
+                        cursor: CAN_MARK_OUTCOME_MANUALLY ? "pointer" : "not-allowed"
                     }}
                 >
                     <img
@@ -312,61 +195,6 @@ const ToolsPanel: React.FC<ToolsPanelProps> = ({
                     <img src={downloadIcon} alt="Download" style={{ width: "70px", height: "70px" }} />
                 </Button>
 
-                {/* EMI */}
-                <Button
-                    component="a"
-                    href="javascript:void(0)"
-                    onClick={() => setEmiPopup(true)}
-                    sx={{
-                        display: "flex",
-                        flexDirection: "column",
-                        alignItems: "center",
-                        textTransform: "none",
-                        gap: "6px",
-                        height:"82px"
-                    }}
-                >
-                    <span style={{ 
-                        width: "60px", 
-                        height: "60px", 
-                        display: "flex",
-                        flexDirection: "column",
-                        gap: "4px",
-                        alignItems: "center", 
-                        justifyContent: "center",
-                    }}>
-                        <img src={EMI} alt="Download" style={{ width: "24px", height: "24px" }} />
-                        <span style={{fontSize:"10px",color:"#333846",fontWeight:"400"}}>EMI</span>
-                    </span>
-                </Button>
-
-                {/* Portability */}
-                <Button
-                    component="a"
-                    href="javascript:void(0)"
-                    onClick={() => setPortabilityPopup(true)}
-                    sx={{
-                        display: "flex",
-                        flexDirection: "column",
-                        alignItems: "center",
-                        textTransform: "none",
-                        gap: "6px",
-                        height:"82px"
-                    }}
-                >
-                    <span style={{ 
-                        width: "60px", 
-                        height: "60px", 
-                        display: "flex", 
-                        flexDirection: "column",
-                        gap: "4px",
-                        alignItems: "center", 
-                        justifyContent: "center",
-                    }}>
-                        <img src={PortingIcon} alt="Download" style={{ width: "24px", height: "24px" }} />
-                        <span style={{fontSize:"10px",color:"#333846",fontWeight:"400"}}>Portability</span>
-                    </span>
-                </Button>
             </div>
 
             {/* Share Link Drawer */}
@@ -496,7 +324,7 @@ const ToolsPanel: React.FC<ToolsPanelProps> = ({
                     <span style={{ fontFamily:"Poppins"}}>Action</span>
                 </div>
 
-                {/* Renewal Notice */}
+                {/* Premium Due Notice */}
                 <div
                     style={{
                         display: "flex",
@@ -504,15 +332,16 @@ const ToolsPanel: React.FC<ToolsPanelProps> = ({
                         alignItems: "center",
                         padding: "0px 24px",
                         border: "1px solid #EAECF0",
+                        borderRadius: "0px 0px 8px 8px"
                     }}
                 >
-                    <span style={{ fontFamily:"Poppins"}}>Renewal Notice</span>
+                    <span style={{ fontFamily:"Poppins"}}>Premium Due Notice</span>
                     <div style={{ display: "flex", gap: "8px" }}>
                         <Button
                             onClick={() =>
                                 handleOpenSendPopup(
                                     RENEWAL_SEND_TYPE.RENEWAL_NOTICE,
-                                    "Renewal Notice"
+                                    "Premium Due Notice"
                                 )
                             }
                             disabled={!renewalDocUrl}
@@ -538,153 +367,8 @@ const ToolsPanel: React.FC<ToolsPanelProps> = ({
                     </div>
                 </div>
 
-                {/* Pyp Doc */}
-                <div
-                    style={{
-                        display: "flex",
-                        justifyContent: "space-between",
-                        alignItems: "center",
-                        padding: "0px 24px",
-                        border: "1px solid #EAECF0",
-                        borderRadius: "0px 0px 8px 8px"
-                    }}
-                >
-                    <span style={{ fontFamily:"Poppins"}}>Pyp Doc</span>
-                    <Button
-                        // disabled={!pypDocUrl || loadingPdf}
-                        disabled={true}
-                        onClick={handleViewPypDoc}
-                        // sx={{ opacity: pypDocUrl ? 1 : 0.5, minWidth: 70, minHeight: 70 }}
-                        sx={{ opacity: 0.5, minWidth: 70, minHeight: 70, cursor: "not-allowed" }}
-                    >
-                        {loadingPdf ? (
-                            <CircularProgress size={24} />
-                        ) : (
-                            <img
-                                src={viewIcon}
-                                alt="View"
-                                style={{ 
-                                    width: "70px", 
-                                    height: "70px",
-                                    opacity: pypDocUrl ? 1 : 0.5
-                                }}
-                            />
-                        )}
-                    </Button>
-                </div>
             </Drawer>
 
-            {/* EMI Drawer - Only show for B2C */}
-            {businessType === 'B2C' && (
-                <Drawer
-                    anchor="right"
-                    open={emiPopup}
-                    onClose={() => setEmiPopup(false)}
-                    PaperProps={{
-                        sx: {
-                            width: 480,
-                            padding: "16px",
-                            borderRadius: "8px 0 0 8px",
-                        },
-                    }}
-                >
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "16px" }}>
-                        <h3 style={{ margin: 0, fontSize: "18px", fontWeight: 600, fontFamily: "Poppins" }}>EMI</h3>
-                        <IconButton onClick={() => setEmiPopup(false)} size="small">
-                            <CloseIcon />
-                        </IconButton>
-                    </div>
-
-                    <div
-                        style={{
-                            display: "flex",
-                            justifyContent: "space-between",
-                            alignItems: "center",
-                            padding: "16px 24px",
-                            border: "1px solid #EAECF0",
-                            borderRadius: "8px",
-                            background: "#F9FAFB",
-                        }}
-                    >
-                        <span style={{ fontFamily: "Poppins", fontSize: "14px", fontWeight: 500 }}>No Cost EMI Opted</span>
-                        <FormControlLabel
-                            control={
-                                <Switch
-                                    checked={isEmiOpted}
-                                    onChange={handleEmiToggle}
-                                    disabled={isUpdatingEmi}
-                                    color="primary"
-                                />
-                            }
-                            label={isEmiOpted ? "Yes" : "No"}
-                            labelPlacement="end"
-                            sx={{
-                                fontFamily: "Poppins",
-                                "& .MuiFormControlLabel-label": {
-                                    fontFamily: "Poppins",
-                                    fontSize: "14px",
-                                }
-                            }}
-                        />
-                    </div>
-                </Drawer>
-            )}
-
-            {/* Portability Drawer - Only show for B2C */}
-            {businessType === 'B2C' && (
-                <Drawer
-                    anchor="right"
-                    open={portabilityPopup}
-                    onClose={() => setPortabilityPopup(false)}
-                    PaperProps={{
-                        sx: {
-                            width: 480,
-                            padding: "16px",
-                            borderRadius: "8px 0 0 8px",
-                        },
-                    }}
-                >
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "16px" }}>
-                        <h3 style={{ margin: 0, fontSize: "18px", fontWeight: 600, fontFamily: "Poppins" }}>Portability</h3>
-                        <IconButton onClick={() => setPortabilityPopup(false)} size="small">
-                            <CloseIcon />
-                        </IconButton>
-                    </div>
-
-                    <div
-                        style={{
-                            display: "flex",
-                            justifyContent: "space-between",
-                            alignItems: "center",
-                            padding: "16px 24px",
-                            border: "1px solid #EAECF0",
-                            borderRadius: "8px",
-                            background: "#F9FAFB",
-                        }}
-                    >
-                        <span style={{ fontFamily: "Poppins", fontSize: "14px", fontWeight: 500 }}>Portability Opted</span>
-                        <FormControlLabel
-                            control={
-                                <Switch
-                                    checked={isPortabilityOpted}
-                                    onChange={handlePortabilityToggle}
-                                    disabled={isUpdatingPortability}
-                                    color="primary"
-                                />
-                            }
-                            label={isPortabilityOpted ? "Yes" : "No"}
-                            labelPlacement="end"
-                            sx={{
-                                fontFamily: "Poppins",
-                                "& .MuiFormControlLabel-label": {
-                                    fontFamily: "Poppins",
-                                    fontSize: "14px",
-                                }
-                            }}
-                        />
-                    </div>
-                </Drawer>
-            )}
 
             {/* Send Popup (Dialog) */}
             <Dialog

@@ -9,7 +9,7 @@ interface TokenLoginRequest {
 }
 
 class AuthService {
-    private baseUrl = import.meta.env.VITE_RN_HEALTH_LMS_API_URL;
+    private baseUrl = import.meta.env.VITE_LIFE_LMS_API_URL;
 
     /** 
      * Login with Google access token
@@ -17,7 +17,7 @@ class AuthService {
      */
     async loginWithGoogle(accessToken: string): Promise<LoginResponse['data']> {
         try {
-            const loginApiUrl = this.baseUrl + API_URLS.RN_HEALTH_LMS_API.LOGIN_API;
+            const loginApiUrl = this.baseUrl + API_URLS.LIFE_LMS_API.LOGIN_API;
             const requestData: TokenLoginRequest = {
                 token: accessToken
             };
@@ -46,13 +46,29 @@ class AuthService {
         }
     }
 
+    /** Local development only: log in by email (the API refuses this outside local dev). */
+    async loginWithDevEmail(email: string): Promise<LoginResponse['data']> {
+        const response = await fetch(this.baseUrl + API_URLS.LIFE_LMS_API.DEV_LOGIN_API, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email }),
+            credentials: "include",
+        });
+        if (!response.ok) {
+            throw new Error(response.status === 404 ? "No user with that email" : `Login failed (${response.status})`);
+        }
+        const loginResponse: LoginResponse = await response.json();
+        this.storeAuthData(loginResponse?.data);
+        return loginResponse?.data;
+    }
+
     /**
      * Login with Zoho authorization code (backend exchanges code for token)
      * Note: Uses credentials: 'include' to receive refresh_token cookie
      */
     async loginWithZoho(code: string): Promise<LoginResponse['data']> {
         try {
-            const zohoLoginUrl = this.baseUrl + API_URLS.RN_HEALTH_LMS_API.ZOHO_LOGIN_API;
+            const zohoLoginUrl = this.baseUrl + API_URLS.LIFE_LMS_API.ZOHO_LOGIN_API;
             const requestData = { token: code };
 
             // Use fetch directly with credentials for login to receive refresh_token cookie
@@ -85,7 +101,7 @@ class AuthService {
      */
     async refreshToken(): Promise<RefreshTokenResponse['data']> {
         try {
-            const refreshUrl = this.baseUrl + API_URLS.RN_HEALTH_LMS_API.REFRESH_TOKEN_API;
+            const refreshUrl = this.baseUrl + API_URLS.LIFE_LMS_API.REFRESH_TOKEN_API;
 
             // Use fetch directly with credentials to send refresh_token cookie
             const response = await fetch(refreshUrl, {
@@ -184,7 +200,7 @@ class AuthService {
                 return;
             }
 
-            const logoutUrl = this.baseUrl + API_URLS.RN_HEALTH_LMS_API.LOGOUT_API;
+            const logoutUrl = this.baseUrl + API_URLS.LIFE_LMS_API.LOGOUT_API;
 
             // Call logout API with Authorization header
             const response = await fetch(logoutUrl, {

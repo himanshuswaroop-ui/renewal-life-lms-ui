@@ -11,16 +11,18 @@ export interface CustomerDispositionItem {
     stage: number;
 }
 
-/** Full customer disposition list with stage (1–5). */
+/**
+ * Life customer call outcomes with stage (1-5). IDs match the dialer_status rows seeded by the API
+ * (scripts/local-db-setup.ts). Sub-outcomes are fetched from the API when an outcome is picked.
+ */
 export const CUSTOMER_DISPOSITIONS: CustomerDispositionItem[] = [
-    { dialerId: 3, dialerStatusId: 12, dialerStatusName: "Payment Done", stage: 5 },
-    { dialerId: 3, dialerStatusId: 13, dialerStatusName: "Interested", stage: 4 },
+    { dialerId: 3, dialerStatusId: 12, dialerStatusName: "Premium Paid", stage: 5 },
+    { dialerId: 3, dialerStatusId: 13, dialerStatusName: "Will Pay", stage: 4 },
     { dialerId: 3, dialerStatusId: 14, dialerStatusName: "Connected", stage: 3 },
     { dialerId: 3, dialerStatusId: 15, dialerStatusName: "Not Connected", stage: 2 },
     { dialerId: 3, dialerStatusId: 16, dialerStatusName: "Not Interested", stage: 5 },
     { dialerId: 3, dialerStatusId: 17, dialerStatusName: "Not Workable", stage: 5 },
     { dialerId: 3, dialerStatusId: 18, dialerStatusName: "NYC", stage: 1 },
-    { dialerId: 3, dialerStatusId: 19, dialerStatusName: "Ported", stage: 5 },
 ];
 
 /**

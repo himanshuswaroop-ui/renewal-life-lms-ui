@@ -79,13 +79,8 @@ const LeadActivityPanel: React.FC<LeadActivityPanelProps> = ({
     "SMS Sent",
     "WhatsApp Message Sent",
     "Mail Sent",
-    "Moved to HealthCRM",
     "Lead Closed by System",
     "Pushed to Dialer",
-    "EMI Disabled",
-    "EMI Enabled",
-    "Portability Disabled",
-    "Portability Enabled",
     "Voicebot",
     "Voicebot Comments"
   ];

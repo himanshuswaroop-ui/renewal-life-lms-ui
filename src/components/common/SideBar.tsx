@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { ChevronDown, ChevronUp, LogOut } from "lucide-react";
+import { ChevronDown, ChevronUp, LogOut, ShieldCheck } from "lucide-react";
 import { NavLink } from "react-router-dom";
 import userIcon from '../../images/user-icon.svg';
 import useAuth from '../../hooks/useAuth';
@@ -10,7 +10,6 @@ import idLogo from "../../images/id_logo.svg";
 import idFullLogo from "../../images/IdFullLogo.svg";
 import collapseIcon from "../../images/collapse.svg";
 import expandIcon from "../../images/expand.svg";
-import healthIcon from "../../images/health_icon_new.svg";
 import mainMenuIcon from "../../images/main_menu.svg";
 import { fetchLocalStorage } from "../../utils";
 import { Tooltip } from "@mui/material";
@@ -20,7 +19,6 @@ import { PERMISSIONS_MAPPING } from "../../constants/appConfig";
 export default function Sidebar() {
   const [expanded, setExpanded] = useState(false);
   const [leadDropdownOpen, setLeadDropdownOpen] = useState(false);
-  const [customerLeadsOpen, setCustomerLeadsOpen] = useState(false);
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
   const { logout } = useAuth();
   const [loggedInUserData] = useState<any>(fetchLocalStorage("user", {}));
@@ -100,13 +98,13 @@ export default function Sidebar() {
       {/* Horizontal Navigation */}
       <nav className="sidebar-nav horizontal">
         <NavLink
-          to="/partner-listing"
+          to="/customer-listing-b2c"
           className="nav-item"
-          title={!expanded ? "Health" : ""}
+          title={!expanded ? "Life" : ""}
           onClick={() => setExpanded(true)}
         >
-          <img src={healthIcon} alt="Health" width="36" height="36" />
-          {expanded && <span>Health</span>}
+          <ShieldCheck size={30} color="#fff" aria-label="Life" />
+          {expanded && <span>Life</span>}
         </NavLink>
         {/* <NavLink to="/calendar" className="nav-item" title={!expanded ? "Calendar" : ""}>
                     <Calendar size={20} />
@@ -152,52 +150,16 @@ export default function Sidebar() {
           {/* Dropdown Menu */}
           {expanded && leadDropdownOpen && (
             <div className="dropdown-menu">
-              {permissionsData.includes(PERMISSIONS_MAPPING.PARTNER_LEADS) && (
-              <NavLink
-                to="/partner-listing"
-                className="dropdown-item"
-                onClick={() => setExpanded(false)}
-              >
-                Partner Leads
-              </NavLink>
-              )}
-              {/* Customer Leads with nested dropdown */}
-              <div className="dropdown-item-container">
-                {permissionsData.includes(PERMISSIONS_MAPPING.CUSTOMER_LEADS) && (<button
-                  className="dropdown-item nested-trigger"
-                  onClick={() => setCustomerLeadsOpen(!customerLeadsOpen)}
+              {/* Phase 1: direct-customer leads only. Partner pages come later. */}
+              {permissionsData.includes(PERMISSIONS_MAPPING.CUSTOMER_LEADS_B2C) && (
+                <NavLink
+                  to="/customer-listing-b2c"
+                  className="dropdown-item"
+                  onClick={() => setExpanded(false)}
                 >
                   Customer Leads
-                  {customerLeadsOpen ? (
-                    <ChevronUp size={20} />
-                  ) : (
-                    <ChevronDown size={20} />
-                  )}
-                </button>
-                )}
-                {customerLeadsOpen && (permissionsData.includes(PERMISSIONS_MAPPING.CUSTOMER_LEADS_B2B) || permissionsData.includes(PERMISSIONS_MAPPING.CUSTOMER_LEADS_B2C)) && (
-                   <div className="nested-dropdown">
-                    {permissionsData.includes(PERMISSIONS_MAPPING.CUSTOMER_LEADS_B2B) && (
-                     <NavLink
-                      className="nested-item"
-                      to="/customer-listing-b2b"
-                      onClick={() => setExpanded(false)}
-                     >
-                       B2B Leads
-                     </NavLink>
-                    )}
-                    {permissionsData.includes(PERMISSIONS_MAPPING.CUSTOMER_LEADS_B2C) && (
-                     <NavLink
-                       to="/customer-listing-b2c"
-                       className="nested-item"
-                       onClick={() => setExpanded(false)}
-                     >
-                       B2C Leads
-                     </NavLink>
-                     )}
-                   </div>
-                )}
-              </div>
+                </NavLink>
+              )}
             </div>
           )}
         </div>

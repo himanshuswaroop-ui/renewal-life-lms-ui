@@ -164,8 +164,35 @@ export interface CallDetailsResponse {
     statusCode: number;
 }
 
+/** Life policy details for one lead (GET /leads/get-policy-details). */
+export interface LifePolicyDetails {
+    request_id: string;
+    policy_no: string;
+    insurer_name: string;
+    plan_name: string;
+    product_type: string;
+    sum_assured: number | null;
+    policy_term: number | null;
+    premium_paying_term: number | null;
+    premium_frequency: string;
+    installment_premium: number | null;
+    installment_no: number | null;
+    premium_due_date: string;
+    grace_end_date: string;
+    paid_till_date: string;
+    policy_issue_date: string;
+    policy_status: string;
+    auto_debit_status: string;
+    fund_value: number | null;
+    life_assured_name: string;
+    nominee_name: string;
+    nominee_relation: string;
+    bucket: string;
+    status_text: string;
+}
+
 export interface PolicyDetailsResponse {
-    data: PolicyDetails[];
+    data: LifePolicyDetails;
     statusCode: number;
 }
 
@@ -276,7 +303,7 @@ export interface UseCustomerDetailsB2BReturn {
     // State
     caseDetails: CaseDetails | null;
     callDetails: CallDetails | null;
-    policyDetails: PolicyDetails[];
+    policyDetails: LifePolicyDetails | null;
     leadActivityDetailsData: Record<string, ActivityRecord[]>;
     bitlyUrl: string;
     pypDocUrl: string;

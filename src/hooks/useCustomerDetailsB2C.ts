@@ -6,7 +6,7 @@ import partnerService from '../services/partnerService';
 import type {
     CaseDetails,
     CallDetails,
-    PolicyDetails,
+    LifePolicyDetails,
     UseCustomerDetailsB2BReturn,
     FetchCaseDetailsRequest,
     FetchCallDetailsRequest,
@@ -21,7 +21,7 @@ export const useCustomerDetailsB2C = (): UseCustomerDetailsB2BReturn => {
     // State
     const [caseDetails, setCaseDetails] = useState<CaseDetails | null>(null);
     const [callDetails, setCallDetails] = useState<CallDetails | null>(null);
-    const [policyDetails, setPolicyDetails] = useState<PolicyDetails[]>([]);
+    const [policyDetails, setPolicyDetails] = useState<LifePolicyDetails | null>(null);
     const [leadActivityDetailsData, setLeadActivityDetailsData] = useState<Record<string, ActivityRecord[]>>({});
     const [bitlyUrl, setBitlyUrl] = useState<string>("");
     const [pypDocUrl, setPypDocUrl] = useState<string>("");
@@ -56,7 +56,7 @@ export const useCustomerDetailsB2C = (): UseCustomerDetailsB2BReturn => {
         setLoading(true);
         setError(null);
         // Reset policy details when fetching new case details to prevent showing stale data
-        setPolicyDetails([]);
+        setPolicyDetails(null);
 
         try {
             const requestData: FetchCaseDetailsRequest = {
@@ -103,12 +103,11 @@ export const useCustomerDetailsB2C = (): UseCustomerDetailsB2BReturn => {
      * Fetch policy details
      */
     const fetchPolicyDetails = useCallback(async (itms_ticket_id: string) => {
-        console.log("inside fetchPolicyDetails");
         
         // Validate that itms_ticket_id is provided and not empty
         if (!itms_ticket_id || itms_ticket_id.trim() === '') {
             console.warn('fetchPolicyDetails called with invalid itms_ticket_id:', itms_ticket_id);
-            setPolicyDetails([]);
+            setPolicyDetails(null);
             return;
         }
 
@@ -127,7 +126,7 @@ export const useCustomerDetailsB2C = (): UseCustomerDetailsB2BReturn => {
             setError(errorMessage);
             console.error('Policy details fetch error:', err);
             // Reset policy details on error to prevent showing stale data
-            setPolicyDetails([]);
+            setPolicyDetails(null);
         } finally {
             setLoading(false);
         }

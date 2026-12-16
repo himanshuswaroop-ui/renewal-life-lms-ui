@@ -103,12 +103,12 @@ export default function DateRangePicker({
 
   return (
     <div className="filter-group" ref={dateRangeRef}>
-      {/* Expiry Date Range Picker */}
+      {/* Due Date Range Picker */}
       <button
         className={`filter-btn ${expiryDateFrom && expiryDateTo ? "selected" : ""}`}
         onClick={() => setShowExpiryDateRange(!showExpiryDateRange)}
       >
-        <span>Expiry Date Range</span>
+        <span>Due Date Range</span>
         <Calendar size={16} />
       </button>
 
@@ -139,7 +139,7 @@ export default function DateRangePicker({
       <div className="date-dropdown-container" ref={dropdownRef}>
         <button
           className={`filter-btn date-filter ${
-            selectedDate !== "Expiry In Days" ? "selected" : ""
+            selectedDate !== "Due Date" ? "selected" : ""
           }`}
           onClick={() => setShowDateDropdown(!showDateDropdown)}
         >

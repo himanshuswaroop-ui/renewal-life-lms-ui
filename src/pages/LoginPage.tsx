@@ -12,6 +12,9 @@ import moment from 'moment';
 import { formatDate, fetchLocalStorage, isInTimeRange } from "../utils";
 import { reloadAppJS } from "../actions/commonAction";
 
+/** Dev-only email login: shown only in `npm run dev` with VITE_DEV_LOGIN=true (the API also refuses it elsewhere). */
+const DEV_LOGIN_ENABLED = import.meta.env.DEV && import.meta.env.VITE_DEV_LOGIN === 'true';
+
 
 // add React.FC type
 const Login: React.FC = () => {
@@ -26,7 +29,8 @@ const Login: React.FC = () => {
     const navigate = useNavigate();
 
     const setLoaderFunction = (loading: boolean) => setLoader(loading);
-    const { loginWithZoho } = useAuth();
+    const { loginWithZoho, loginWithDevEmail, error: authError, loading: authLoading } = useAuth();
+    const [devEmail, setDevEmail] = useState('advisor@life-lms.local');
     const zohoCallbackHandled = useRef(false);
 
     useEffect(() => {
@@ -35,7 +39,7 @@ const Login: React.FC = () => {
             loggedInSessionData &&
             isInTimeRange(loggedInSessionData.loginTime, startOfDay)
         ) {
-            navigate('/partner-listing');
+            navigate('/customer-listing-b2c');
         }
         dispatch(reloadAppJS() as any);
     }, []);
@@ -59,11 +63,34 @@ const Login: React.FC = () => {
                 <div><img src={idLogo} alt='Logo' /></div>
                 <div><img src={loginInfo} className='loginInfo' /></div>
                 <div>
-                    <h2>Welcome to LMS</h2>
+                    <h2>Welcome to Life LMS</h2>
                     <p>{formatDate(today, 'd lm Y')}</p>
                 </div>
                 <GoogleLoginButton setLoaderFunction={setLoaderFunction} />
                 <ZohoLoginButton setLoaderFunction={setLoaderFunction} />
+                {DEV_LOGIN_ENABLED && (
+                    <form
+                        onSubmit={(e) => {
+                            e.preventDefault();
+                            loginWithDevEmail(devEmail.trim());
+                        }}
+                        style={{ display: 'flex', flexDirection: 'column', gap: 8, width: '100%', maxWidth: 320, marginTop: 16, padding: 12, border: '1px dashed #999', borderRadius: 8 }}
+                    >
+                        <label htmlFor="dev-email" style={{ fontSize: 13, fontWeight: 600 }}>Local test login (not in production)</label>
+                        <input
+                            id="dev-email"
+                            type="email"
+                            value={devEmail}
+                            onChange={(e) => setDevEmail(e.target.value)}
+                            style={{ padding: '8px 10px', fontSize: 16, borderRadius: 6, border: '1px solid #bbb' }}
+                        />
+                        <button type="submit" disabled={authLoading} style={{ padding: '9px 10px', fontSize: 15, borderRadius: 6, border: 0, background: '#1d4ed8', color: '#fff', cursor: 'pointer' }}>
+                            {authLoading ? 'Logging in…' : 'Log in'}
+                        </button>
+                        <span style={{ fontSize: 12, color: '#555' }}>advisor@life-lms.local · advisor2@life-lms.local · admin@life-lms.local</span>
+                        {authError && <span role="alert" style={{ fontSize: 13, color: '#b91c1c' }}>{authError}</span>}
+                    </form>
+                )}
                 <div>{isLoader && ".... Loading"}</div>
             </div>
         </div>

@@ -6,6 +6,7 @@ import ActiveFilters from "./ActiveFilters";
 import { useCustomerB2B } from "../../hooks/useCustomerB2B";
 import { DISPOSITION_TYPES_MAPPING } from "../../constants/appConfig";
 import { saveCustomerListingFilters, loadCustomerListingFilters, clearCustomerListingFilters, isNavigatingBackFromCustomerDetails, fetchLocalStorage } from "../../utils";
+import { getDefaultDueDateRange } from "../../utils/lifeFormat";
 
 // Active Filter Interface
 interface ActiveFilter {
@@ -55,22 +56,7 @@ export default function FilterSection({
     // Helper function to get default date range
     const getDefaultDateRange = () => {
       if (defaultExpiryRange) return defaultExpiryRange;
-      const today = new Date();
-      const firstDay = new Date(today.getFullYear(), today.getMonth(), 1);
-      const lastDay = new Date(today.getFullYear(), today.getMonth() + 1, 0);
-
-      // Format dates in local timezone to avoid UTC conversion issues
-      const formatDate = (date: Date): string => {
-        const year = date.getFullYear();
-        const month = String(date.getMonth() + 1).padStart(2, "0");
-        const day = String(date.getDate()).padStart(2, "0");
-        return `${year}-${month}-${day}`;
-      };
-
-      return {
-        from: formatDate(firstDay),
-        to: formatDate(lastDay),
-      };
+      return getDefaultDueDateRange();
     };
 
     // Check if saved filters exist before initializing state
@@ -96,7 +82,7 @@ export default function FilterSection({
     const skipFirstNotification = useRef<boolean>(!!savedFilters);
 
     // Filter states - Initialize with saved filters if available, otherwise use defaults
-    const [selectedDate, setSelectedDate] = useState(savedFilters?.selectedDate || "Expiry In Days");
+    const [selectedDate, setSelectedDate] = useState(savedFilters?.selectedDate || "Due Date");
     const [assignedTo, setAssignedTo] = useState(savedFilters?.assignedTo || "");
     const [disposition, setDisposition] = useState(savedFilters?.disposition || "");
     const [subDisposition, setSubDisposition] = useState(savedFilters?.subDisposition || "");
@@ -122,7 +108,7 @@ export default function FilterSection({
               ...filtersToSet.filter((filter) => filter.key !== "expiry_date_range"),
               {
                 key: "expiry_date_range",
-                label: `Expiry Date Range: ${savedFilters.expiryDateFrom} to ${savedFilters.expiryDateTo}`,
+                label: `Due Date: ${savedFilters.expiryDateFrom} to ${savedFilters.expiryDateTo}`,
                 value: `${savedFilters.expiryDateFrom} to ${savedFilters.expiryDateTo}`,
               },
             ];
@@ -131,7 +117,7 @@ export default function FilterSection({
               filter.key === "expiry_date_range"
                 ? {
                     key: "expiry_date_range",
-                    label: `Expiry Date Range: ${savedFilters.expiryDateFrom} to ${savedFilters.expiryDateTo}`,
+                    label: `Due Date: ${savedFilters.expiryDateFrom} to ${savedFilters.expiryDateTo}`,
                     value: `${savedFilters.expiryDateFrom} to ${savedFilters.expiryDateTo}`,
                   }
                 : filter
@@ -210,7 +196,7 @@ export default function FilterSection({
   const statusOptions = [
     { value: "open", label: "Open" },
     { value: "close", label: "Close" },
-    { value: "booking_pending", label: "Booking Pending" },
+    { value: "booking_pending", label: "Paid, awaiting confirmation" },
   ];
 
   // Helper function to format date for API
@@ -270,7 +256,7 @@ export default function FilterSection({
     // Update active filters with proper labels
     updateActiveFilters(
       "expiry_date_range",
-      `Expiry Date Range: ${formatDateForAPI(fromDate)} to ${formatDateForAPI(
+      `Due Date: ${formatDateForAPI(fromDate)} to ${formatDateForAPI(
         toDate
       )}`,
       `${formatDateForAPI(fromDate)} to ${formatDateForAPI(toDate)}`
@@ -386,12 +372,12 @@ export default function FilterSection({
       case "expiry_date_range":
         setExpiryDateFrom(defaultDates.from);
         setExpiryDateTo(defaultDates.to);
-        setSelectedDate("Expiry In Days");
+        setSelectedDate("Due Date");
         // Re-add the default expiry date range filter
         setTimeout(() => {
           updateActiveFilters(
             "expiry_date_range",
-            `Expiry Date Range: ${defaultDates.from} to ${defaultDates.to}`,
+            `Due Date: ${defaultDates.from} to ${defaultDates.to}`,
             `${defaultDates.from} to ${defaultDates.to}`
           );
         }, 0);
@@ -454,7 +440,7 @@ export default function FilterSection({
     // Reset to default month range
     setExpiryDateFrom(defaultDates.from);
     setExpiryDateTo(defaultDates.to);
-    setSelectedDate("Expiry In Days");
+    setSelectedDate("Due Date");
     setAssignedTo("");
     setDisposition("");
     setSubDisposition("");
@@ -479,7 +465,7 @@ export default function FilterSection({
     setTimeout(() => {
       updateActiveFilters(
         "expiry_date_range",
-        `Expiry Date Range: ${defaultDates.from} to ${defaultDates.to}`,
+        `Due Date: ${defaultDates.from} to ${defaultDates.to}`,
         `${defaultDates.from} to ${defaultDates.to}`
       );
     }, 0);
@@ -568,12 +554,12 @@ export default function FilterSection({
     setExpiryDateFrom(from);
     setExpiryDateTo(to);
     // Reset dropdown to default when custom date range is selected
-    setSelectedDate("Expiry In Days");
+    setSelectedDate("Due Date");
 
     if (from && to) {
       updateActiveFilters(
         "expiry_date_range",
-        `Expiry Date Range: ${from} to ${to}`,
+        `Due Date: ${from} to ${to}`,
         `${from} to ${to}`
       );
     }
@@ -593,7 +579,7 @@ export default function FilterSection({
             ...prev,
             {
               key: "expiry_date_range",
-              label: `Expiry Date Range: ${expiryDateFrom} to ${expiryDateTo}`,
+              label: `Due Date: ${expiryDateFrom} to ${expiryDateTo}`,
               value: expiryFilterValue,
             },
           ];
@@ -603,7 +589,7 @@ export default function FilterSection({
             filter.key === "expiry_date_range"
               ? {
                   key: "expiry_date_range",
-                  label: `Expiry Date Range: ${expiryDateFrom} to ${expiryDateTo}`,
+                  label: `Due Date: ${expiryDateFrom} to ${expiryDateTo}`,
                   value: expiryFilterValue,
                 }
               : filter

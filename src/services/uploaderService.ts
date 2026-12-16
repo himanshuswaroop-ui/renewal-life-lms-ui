@@ -21,14 +21,14 @@ export interface ListIdUploadResponse {
 }
 
 class UploaderService {
-    private baseUrl = import.meta.env.VITE_RN_HEALTH_LMS_API_URL;
+    private baseUrl = import.meta.env.VITE_LIFE_LMS_API_URL;
 
     /**
      * Upload List ID file
      */
     async uploadListId(file: File, empCode: string): Promise<ListIdUploadResponse['data']['data']> {
         try {
-            const uploadApiUrl = this.baseUrl + API_URLS.RN_HEALTH_LMS_API.UPLOAD_LIST_ID;
+            const uploadApiUrl = this.baseUrl + API_URLS.LIFE_LMS_API.UPLOAD_LIST_ID;
             
             // Create FormData for file upload
             const formData = new FormData();

@@ -8,6 +8,7 @@ import urgentIcon from "../../images/urgent.svg";
 import highIcon from "../../images/high.svg";
 import mediumIcon from "../../images/medium.svg";
 import lowIcon from "../../images/low.svg";
+import { BUCKET_COLORS, BUCKET_LABEL, FREQUENCY_LABEL, PRODUCT_LABEL, formatDay, formatRupees, label } from "../../utils/lifeFormat";
 
 interface CustomerTableProps {
   leads: LeadData[] | undefined;
@@ -91,13 +92,13 @@ export default function CustomerTable({
         <thead>
           <tr>
             <th>Request ID</th>
-            <th>Proposer Name</th>
-            <th>Status</th>
-            {/* <th>Policy Number</th> */}
-            <th>Expiry</th>
-            <th>Disposition</th>
-            <th>Sub Disposition</th>
-            <th>Insurer Name</th>
+            <th>Customer</th>
+            <th>Stage</th>
+            <th>Due Date</th>
+            <th>Premium</th>
+            <th>Call Outcome</th>
+            <th>Sub Outcome</th>
+            <th>Insurer / Product</th>
             <th>Last Call D/T</th>
             <th>Follow Up Date</th>
             <th>No. of Attempts</th>
@@ -172,12 +173,35 @@ export default function CustomerTable({
                       </div>
                     </div>
                   </td>
-                <td>{lead?.status_category ?? "--"}</td>  
-                {/* <td>{lead?.policy_number ?? "--"}</td> */}
-                <td>{lead?.pyp_end_date ?? "--"}</td>
-                  <td>{lead?.status_name ?? "--"}</td>
+                  <td>
+                    {lead?.status_category ? (
+                      <span
+                        style={{
+                          display: "inline-block",
+                          padding: "2px 10px",
+                          borderRadius: 12,
+                          fontSize: 13,
+                          fontWeight: 600,
+                          whiteSpace: "nowrap",
+                          background: BUCKET_COLORS[lead.status_category]?.bg ?? "#eee",
+                          color: BUCKET_COLORS[lead.status_category]?.fg ?? "#333",
+                        }}
+                      >
+                        {label(BUCKET_LABEL, lead.status_category)}
+                      </span>
+                    ) : "--"}
+                  </td>
+                  <td className="date-column">{formatDay(lead?.premium_due_date)}</td>
+                  <td style={{ whiteSpace: "nowrap" }}>
+                    {formatRupees(lead?.installment_premium)}
+                    <div style={{ fontSize: 12, color: "#666" }}>{label(FREQUENCY_LABEL, lead?.premium_frequency)}</div>
+                  </td>
+                  <td>{lead?.status_name === "NYC" ? "Not yet called" : lead?.status_name ?? "--"}</td>
                   <td>{lead?.sub_status_name ?? "--"}</td>
-                  <td>{lead?.insurer_name ?? "--"}</td>
+                  <td>
+                    {lead?.insurer_name ?? "--"}
+                    <div style={{ fontSize: 12, color: "#666" }}>{label(PRODUCT_LABEL, lead?.product_type)}</div>
+                  </td>
                 <td className="date-column">{formatDateTime(lead?.last_call_datetime)}</td>
                 <td className="date-column">{formatDateTime(lead?.followup_datetime)}</td>
                   <td>{lead?.call_attempts ?? "--"}</td>

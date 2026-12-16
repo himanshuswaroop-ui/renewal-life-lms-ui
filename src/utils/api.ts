@@ -2,7 +2,7 @@
 import { API_URLS } from "../constants/appConfig";
 import type { RefreshTokenResponse } from "../types/auth";
 
-const baseUrl = import.meta.env.VITE_RN_HEALTH_LMS_API_URL;
+const baseUrl = import.meta.env.VITE_LIFE_LMS_API_URL;
 
 // Track if a refresh is in progress to prevent multiple simultaneous refresh calls
 let isRefreshing = false;
@@ -42,7 +42,7 @@ async function refreshAccessToken(): Promise<string | null> {
     isRefreshing = true;
 
     try {
-        const refreshUrl = baseUrl + API_URLS.RN_HEALTH_LMS_API.REFRESH_TOKEN_API;
+        const refreshUrl = baseUrl + API_URLS.LIFE_LMS_API.REFRESH_TOKEN_API;
         const response = await fetch(refreshUrl, {
             method: "POST",
             credentials: "include", // Include cookies (refresh_token)

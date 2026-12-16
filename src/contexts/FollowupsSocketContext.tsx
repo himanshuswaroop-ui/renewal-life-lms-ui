@@ -43,7 +43,7 @@ const FollowupsSocketContext = createContext<FollowupsSocketContextValue | null>
 
 /** Same base URL as REST API (from env). */
 function getSocketBaseUrl(): string {
-  const base = import.meta.env.VITE_RN_HEALTH_LMS_API_URL;
+  const base = import.meta.env.VITE_LIFE_LMS_API_URL;
   if (!base) return "";
   return base.replace(/\/$/, "");
 }

@@ -288,7 +288,7 @@ export default function FollowUpSection({
                 lead_id: followUp.lead_id || 0,
                 proposer_name: followUp?.name || "",
                 policy_number: followUp?.id || "",
-                pyp_end_date: "",
+                premium_due_date: "",
                 status_category: "",
                 status_name: followUp?.status || "",
                 sub_status_name: followUp?.subStatus || "",

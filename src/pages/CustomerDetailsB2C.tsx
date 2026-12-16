@@ -5,7 +5,7 @@ import {
     IconButton
 } from '@mui/material';
 import LeadDetails from "../components/customer-details-b2b/LeadDetailsModal";
-import PolicyDetails from "../components/customer-details-b2b/PolicyDetailsModal";
+import LifePolicyDetails from "../components/customer-details-b2b/LifePolicyDetails";
 import ToolsPanel from '../components/customer-details-b2b/ToolsPanel';
 import LeadActivityPanel from '../components/customer-details-b2b/LeadActivityPanel';
 import MarkDispositionModal from '../components/customer-details-b2b/MarkDispositionModal';
@@ -48,7 +48,6 @@ const CustomerDetailsB2C: React.FC = () => {
         leadActivityDetailsData,
         // customerEmail,
         bitlyUrl,
-        pypDocUrl,
         renewalDocUrl,
         renewalDocUrlLink,
         fetchCaseDetails,
@@ -330,7 +329,10 @@ const CustomerDetailsB2C: React.FC = () => {
                             lead_step_url: caseDetails?.lead_step_url,
                             latest_click_at: caseDetails?.latest_click_at,
                             total_clicks: caseDetails?.total_clicks,
-                            pyp_end_date: caseDetails?.pyp_end_date,
+                            premium_due_date: caseDetails?.premium_due_date as string | undefined,
+                            grace_end_date: caseDetails?.grace_end_date as string | undefined,
+                            bucket: caseDetails?.status as string | undefined,
+                            status_text: caseDetails?.status_text as string | undefined,
                             is_closed_lead: caseDetails?.is_closed_lead || 0,
                             voicebot_status: caseDetails?.voicebot_status,
                             voicebot_priority_status: caseDetails?.voicebot_priority_status
@@ -348,10 +350,7 @@ const CustomerDetailsB2C: React.FC = () => {
                         businessType="B2C"
                         botDetails={botDetails}
                     />
-                    <PolicyDetails
-                        policies={policyDetails as any}
-                        leadId={leadId.toString()}
-                    />
+                    <LifePolicyDetails policy={policyDetails} />
                 </div>
 
                 {/* Right side: Activity + Tools */}
@@ -375,13 +374,9 @@ const CustomerDetailsB2C: React.FC = () => {
                         advisorUserId={parseInt(loggedInUserId || "0")}
                         leadId={leadId.toString()}
                         bitlyUrl={bitlyUrl}
-                        pypDocUrl={pypDocUrl}
                         renewalDocUrl={renewalDocUrl}
                         renewalDocUrlLink={renewalDocUrlLink}
                         businessType="B2C"
-                        isEmiOpted={caseDetails?.is_emi_opted}
-                        portability={caseDetails?.portability}
-                        userId={parseInt(loggedInUserId || "0")}
                         sendCustomerDirectCommunication={sendCustomerDirectCommunication}
                     />
                 </div>

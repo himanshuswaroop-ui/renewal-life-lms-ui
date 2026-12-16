@@ -4,7 +4,8 @@ import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import authService from '../services/authService';
 import type { LoginResponse } from '../types/auth';
-import { ROLE_TYPES_MAPPING } from '../constants/appConfig';
+/** Where every user lands after login (Phase 1: direct-customer leads only). */
+const HOME_PATH = '/customer-listing-b2c';
 
 interface UseAuthReturn {
     user: any | null;
@@ -13,6 +14,7 @@ interface UseAuthReturn {
     isAuthenticated: boolean;
     login: (accessToken: string) => Promise<void>;
     loginWithZoho: (code: string) => Promise<void>;
+    loginWithDevEmail: (email: string) => Promise<void>;
     logout: () => Promise<void>;
     clearError: () => void;
 }
@@ -42,23 +44,28 @@ export const useAuth = (): UseAuthReturn => {
             const response: LoginResponse['data'] = await authService.loginWithGoogle(accessToken);
             setUser(response.user);
 
-            const roleName: string = (response as any)?.user?.roleName || '';
-            const roleLower = roleName.toLowerCase();
-            const isCustomerAdvisor = roleLower === (ROLE_TYPES_MAPPING.ADVISOR_CUSTOMER).toLowerCase();
-            const isB2BAdvisor = roleLower === (ROLE_TYPES_MAPPING.ADVISOR_CUSTOMER_B2B).toLowerCase();
-            const isB2CAvisor = roleLower === (ROLE_TYPES_MAPPING.ADVISOR_CUSTOMER_B2C).toLowerCase();
 
-            if (isB2BAdvisor || isCustomerAdvisor) {
-                navigate('/customer-listing-b2b');
-            } else if (isB2CAvisor) {
-                navigate('/customer-listing-b2c');
-            } else {
-                navigate('/partner-listing');
-            }
+            // Phase 1: every role starts on the customer listing.
+            navigate(HOME_PATH);
         } catch (err) {
             const errorMessage = err instanceof Error ? err.message : 'Login failed';
             setError(errorMessage);
             console.error('Login error:', err);
+        } finally {
+            setLoading(false);
+        }
+    }, [navigate]);
+
+    /** Local development only: log in by email. */
+    const loginWithDevEmail = useCallback(async (email: string) => {
+        setLoading(true);
+        setError(null);
+        try {
+            const response: LoginResponse['data'] = await authService.loginWithDevEmail(email);
+            setUser(response.user);
+            navigate(HOME_PATH);
+        } catch (err) {
+            setError(err instanceof Error ? err.message : 'Login failed');
         } finally {
             setLoading(false);
         }
@@ -73,18 +80,8 @@ export const useAuth = (): UseAuthReturn => {
         try {
             const response: LoginResponse['data'] = await authService.loginWithZoho(code);
             setUser(response.user);
-            const roleName: string = (response as any)?.user?.roleName || '';
-            const roleLower = roleName.toLowerCase();
-            const isCustomerAdvisor = roleLower === (ROLE_TYPES_MAPPING.ADVISOR_CUSTOMER).toLowerCase();
-            const isB2BAdvisor = roleLower === (ROLE_TYPES_MAPPING.ADVISOR_CUSTOMER_B2B).toLowerCase();
-            const isB2CAvisor = roleLower === (ROLE_TYPES_MAPPING.ADVISOR_CUSTOMER_B2C).toLowerCase();
-            if (isB2BAdvisor || isCustomerAdvisor) {
-                navigate('/customer-listing-b2b');
-            } else if (isB2CAvisor) {
-                navigate('/customer-listing-b2c');
-            } else {
-                navigate('/partner-listing');
-            }
+            // Phase 1: every role starts on the customer listing.
+            navigate(HOME_PATH);
         } catch (err) {
             const errorMessage = err instanceof Error ? err.message : 'Zoho login failed';
             setError(errorMessage);
@@ -133,6 +130,7 @@ export const useAuth = (): UseAuthReturn => {
         isAuthenticated,
         login,
         loginWithZoho,
+        loginWithDevEmail,
         logout,
         clearError
     };

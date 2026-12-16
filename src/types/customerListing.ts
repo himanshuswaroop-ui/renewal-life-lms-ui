@@ -3,7 +3,10 @@ export interface LeadData {
     lead_id: number;
     proposer_name?: string;
     policy_number?: string;
-    pyp_end_date?: string;
+    premium_due_date?: string;
+    premium_frequency?: string;
+    installment_premium?: number | null;
+    product_type?: string;
     status_category?: string;
     status_name?: string | null;
     sub_status_name?: string | null;
