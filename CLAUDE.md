@@ -1,6 +1,6 @@
 # Life LMS UI
 
-The web app for the **Life insurance renewal LMS**. Advisors see Life customers whose premium is due, call them, and record the outcome. Built as a copy of the Health renewal LMS UI (`girnarsoftware/renewal-health-lms-ui`, commit 86a2d69). The API is the sibling repo `renewal-life-lms-api`, and its CLAUDE.md explains the Life rules (stages: Upcoming, shown as "Due soon"; Grace; Lapsed; Lost; Paid).
+The web app for the **Life insurance renewal LMS**. Advisors see Life customers whose premium is due, call them, and record the outcome. Built as a copy of the Health renewal LMS UI (`girnarsoftware/renewal-health-lms-ui`, commit 86a2d69). The API is the sibling repo `renewal-life-lms-api`, and its CLAUDE.md explains the Life rules (stages: Due, Overdue, Completed, all worked out from the PTD, the paid-till date).
 
 Stack: React 19, Vite, MUI 7, Redux Toolkit, react-router 7, socket.io-client, and a fetch wrapper in `src/utils/api.ts`.
 
@@ -22,10 +22,10 @@ Check: `npx tsc -b` must pass. For a real look without a person, run a headless 
 ## What exists
 
 - **Routes:** `/login`, `/customer-listing-b2c` and `/customer-details-b2c` only. Partner and B2B pages are intentionally not wired: do not build them until the owner asks.
-- **Listing** (`src/components/customer-listing/`): columns are stage chip, due date, premium with frequency, call outcome, insurer/product, follow-up and attempts. The default due-date window is 60 days back to 30 days ahead (`src/utils/lifeFormat.ts`).
+- **Listing** (`src/components/customer-listing/`): columns are stage chip, due date, premium with frequency, call outcome, insurer/product, follow-up and attempts. The default due-date window is 365 days back to 60 days ahead (`src/utils/lifeFormat.ts`), so Overdue leads stay visible.
 - **Details:**
   - `LeadDetailsModal` shows the premium stage and status text.
-  - `LifePolicyDetails` shows the premium and policy cards.
+  - `LifePolicyDetails` shows the premium and policy cards. The premium card shows the due date (PTD) and "Due from", the day the premium starts showing as Due.
   - Life call outcomes come from `src/constants/dispositionConstants.ts`, with ids 12 to 18.
   - The Health-only tools (EMI, portability, PYP doc) were removed.
   - "Mark Outcome" is enabled only in dev test mode, because real outcomes come from the dialer.

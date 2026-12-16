@@ -330,7 +330,7 @@ const CustomerDetailsB2C: React.FC = () => {
                             latest_click_at: caseDetails?.latest_click_at,
                             total_clicks: caseDetails?.total_clicks,
                             premium_due_date: caseDetails?.premium_due_date as string | undefined,
-                            grace_end_date: caseDetails?.grace_end_date as string | undefined,
+                            due_from_date: caseDetails?.due_from_date as string | undefined,
                             bucket: caseDetails?.status as string | undefined,
                             status_text: caseDetails?.status_text as string | undefined,
                             is_closed_lead: caseDetails?.is_closed_lead || 0,

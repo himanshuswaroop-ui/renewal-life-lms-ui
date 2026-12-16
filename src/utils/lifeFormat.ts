@@ -1,6 +1,6 @@
 /**
  * Display helpers for Life policy fields. One place so every screen shows the same words.
- * Bucket names come from the API (LifePremiumRules): Upcoming, Grace, Lapsed, Paid, Lost.
+ * Bucket (stage) names come from the API (LifePremiumRules): Due, Overdue, Completed.
  */
 
 export const FREQUENCY_LABEL: Record<string, string> = {
@@ -43,20 +43,16 @@ export const POLICY_STATUS_LABEL: Record<string, string> = {
 
 /** Agent-facing name for each bucket. */
 export const BUCKET_LABEL: Record<string, string> = {
-    Upcoming: "Due soon",
-    Grace: "In grace",
-    Lapsed: "Lapsed",
-    Paid: "Paid",
-    Lost: "Lost",
+    Due: "Due",
+    Overdue: "Overdue",
+    Completed: "Completed",
 };
 
 /** Chip colours per bucket: background / text. */
 export const BUCKET_COLORS: Record<string, { bg: string; fg: string }> = {
-    Upcoming: { bg: "#e0ecff", fg: "#1e40af" },
-    Grace: { bg: "#fff1d6", fg: "#8a4b00" },
-    Lapsed: { bg: "#ffe0e3", fg: "#a1121f" },
-    Paid: { bg: "#dcf5e7", fg: "#0f6b3b" },
-    Lost: { bg: "#ececec", fg: "#444" },
+    Due: { bg: "#e0ecff", fg: "#1e40af" },
+    Overdue: { bg: "#ffe0e3", fg: "#a1121f" },
+    Completed: { bg: "#dcf5e7", fg: "#0f6b3b" },
 };
 
 export const label = (map: Record<string, string>, key?: string | null) =>
@@ -93,8 +89,11 @@ export const formatDay = (ymd?: string | null) => {
     return `${d} ${months[m - 1]} ${y}`;
 };
 
-/** Default due-date window for the customer listing: recent lapses and grace, plus the coming month. */
-export const DEFAULT_DUE_WINDOW = { daysBack: 60, daysAhead: 30 };
+/**
+ * Default PTD window for the customer listing: a year of Overdue premiums (they stay open until
+ * paid), plus everything Due in the next 60 days (the longest Due window).
+ */
+export const DEFAULT_DUE_WINDOW = { daysBack: 365, daysAhead: 60 };
 
 export const getDefaultDueDateRange = () => {
     const ymd = (d: Date) =>
